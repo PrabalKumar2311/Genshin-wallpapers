@@ -7,7 +7,9 @@ import Home from "./pages/Home";
 import Liked from "./pages/Liked";
 import Downloads from "./pages/Downloads";
 import Regions from "./components/Regions";
-// import History from "./pages/History";
+import VersionSection from "./components/VersionSection";
+import VersionWallpapers from "./pages/VersionWallpapers";
+import WallpaperDetail from "./pages/WallpaperDetail";
 
 import { useEffect, useState, useLayoutEffect } from "react";
 import { Routes, Route } from "react-router-dom";
@@ -48,14 +50,21 @@ function App() {
             element={
               <>
                 <Hero />
-                <Regions/>
+                <VersionSection wallpapers={wallpapers}/>
+                <Regions mode={mode}/>
                 <Masonry images={wallpapers} setWallpapers={setWallpapers} />
               </>
             }
           />
           <Route path="/liked" element={<Liked />} />
           <Route path="/downloads" element={<Downloads />} />
-          {/* <Route path="/history" element={<History />} /> */}
+
+          <Route path="/trending" element={<h1 className="p-10">Trending Page</h1>} />
+          <Route path="/4k" element={<h1 className="p-10">4K Wallpapers</h1>} />
+          <Route path="/regions" element={<Regions mode={mode} />} />
+          <Route path="/version" element={<VersionWallpapers mode={mode} wallpapers={wallpapers} />} />
+
+          <Route path="/wallpaper/:id" element={<WallpaperDetail />} />
         </Routes>
 
       </div>

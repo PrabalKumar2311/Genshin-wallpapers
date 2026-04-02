@@ -11,12 +11,13 @@ function Navbar({ onSearch, mode }) {
     { label: "Trending", path: "/trending" },
     { label: "4K", path: "/4k" },
     { label: "Regions", path: "/regions" },
+    { label: "Version Wallpapers", path: "/version" },
   ];
 
   return (
     <div className={`sticky top-0 z-50 bg-(--bg)/70 backdrop-blur-lg border-b ${mode === "dark" ? "border-white/10" : "border-gray-300"} transition-colors duration-550`}>
       
-      <div className="flex items-center justify-between px-4 md:px-10 py-3">
+      <div className="flex items-center justify-between px-4 md:px-10 py-1.5">
 
         {/* 🔥 LEFT: LOGO */}
         <h1

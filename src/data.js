@@ -174,7 +174,7 @@ export const regions = [
         NatlanLogo,
     },
     {
-      name: "Nodkrai",
+      name: "Nod krai",
       image:
         Nodkrai,
       logo:

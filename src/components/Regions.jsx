@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { regions } from "../data";
 
-function Regions() {
+function Regions({mode}) {
 
   return (
     <div className="p-6 md:p-10 min-h-screen">
@@ -26,14 +26,16 @@ function Regions() {
             <img
               src={region.image}
               alt={region.name}
-              className="w-full h-[300px] object-cover transition-transform duration-700 group-hover:scale-110"
+              className="w-full h-[300px] object-cover transition-transform duration-400 group-hover:scale-110"
             />
 
             {/* 🌑 CINEMATIC OVERLAY */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
+            <div className={`absolute inset-0 ${mode === "dark" ? "bg-gradient-to-t from-black/70 via-black/40 to-transparent" : ""} transition-colors duration-550`} />
 
             {/* ✨ GLOW BORDER */}
-            <div className="absolute inset-0 rounded-2xl border border-white/10 group-hover:border-yellow-400/40 transition duration-300" />
+            <div className={`absolute inset-0 rounded-2xl border border-white/10 
+              ${mode === "dark" ? "group-hover:border-yellow-400/40" : "group-hover:border-yellow-400"} 
+              transition duration-300`} />
 
             {/* 💫 GOLD LIGHT GLOW */}
             <div className="absolute inset-0 opacity-0 group-hover:opacity-90 transition duration-500 bg-[radial-gradient(circle_at_center,rgba(255,215,0,0.2),transparent_70%)]" />
@@ -49,7 +51,7 @@ function Regions() {
               />
 
               {/* 🏷️ NAME */}
-              <h2 className="text-white text-xl tracking-[0.25em] font-semibold uppercase">
+              <h2 className="text-white text-2xl tracking-[0.25em] font-semibold uppercase">
                 {region.name}
               </h2>
 
