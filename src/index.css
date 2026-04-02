@@ -35,3 +35,13 @@ body {
   --tag-bg: #e4e4e7;
   --tag-text: #111111;
 }
+
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}

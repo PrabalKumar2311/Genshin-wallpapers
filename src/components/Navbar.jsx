@@ -12,6 +12,7 @@ function Navbar({ onSearch, mode }) {
     { label: "4K", path: "/4k" },
     { label: "Regions", path: "/regions" },
     { label: "Version Wallpapers", path: "/version" },
+    { label: "Regional Systems", path: "/regional-systems" },
   ];
 
   return (
@@ -39,7 +40,7 @@ function Navbar({ onSearch, mode }) {
                 className={`transition ${
                   active
                     ? "text-yellow-400"
-                    : "text-(--text)/60 hover:text-yellow-400"
+                    : "text-(--text) hover:text-yellow-400"
                 }`}
               >
                 {item.label}

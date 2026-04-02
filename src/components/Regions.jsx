@@ -4,7 +4,7 @@ import SubHeading from "./SubHeading";
 
 function Regions({ mode }) {
   return (
-    <div className="p-10 min-h-screen">
+    <div className="py-10 px-4 md:px-8">
       {/* 🔥 TITLE */}
       <SubHeading
         heading="Regions"
@@ -13,7 +13,7 @@ function Regions({ mode }) {
       />
 
       {/* 🎴 GRID */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-4 ">
         {regions.map((region, i) => (
           <motion.div
             key={i}

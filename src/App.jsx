@@ -9,7 +9,10 @@ import Downloads from "./pages/Downloads";
 import Regions from "./components/Regions";
 import VersionSection from "./components/VersionSection";
 import VersionWallpapers from "./pages/VersionWallpapers";
+import RegionalSystemSection from "./components/RegionalSystemSection";
+import RegionalSystems from "./pages/RegionSystems";
 import WallpaperDetail from "./pages/WallpaperDetail";
+import FourK from "./pages/FourK";
 
 import { useEffect, useState, useLayoutEffect } from "react";
 import { Routes, Route } from "react-router-dom";
@@ -58,9 +61,14 @@ function App() {
                 </section>
 
                 <section>
+                  <RegionalSystemSection wallpapers={wallpapers} />
+                </section>
+                
+                <section>
                   <Regions mode={mode} />
                 </section>
                 
+
                 <section>
                   <Masonry images={wallpapers} setWallpapers={setWallpapers} />
                 </section>
@@ -74,11 +82,15 @@ function App() {
             path="/trending"
             element={<h1 className="p-10">Trending Page</h1>}
           />
-          <Route path="/4k" element={<h1 className="p-10">4K Wallpapers</h1>} />
+          <Route path="/4k" element={<FourK wallpapers={wallpapers} />} />
           <Route path="/regions" element={<Regions mode={mode} />} />
           <Route
             path="/version"
             element={<VersionWallpapers mode={mode} wallpapers={wallpapers} />}
+          />
+          <Route
+            path="/regional-systems"
+            element={<RegionalSystems mode={mode} wallpapers={wallpapers} />}
           />
 
           <Route path="/wallpaper/:id" element={<WallpaperDetail />} />

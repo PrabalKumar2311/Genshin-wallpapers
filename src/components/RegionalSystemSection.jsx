@@ -1,0 +1,135 @@
+import React, { useState, useEffect } from "react";
+import SubHeading from "./SubHeading";
+import { useNavigate } from "react-router-dom";
+
+function RegionalSystemSection({ wallpapers }) {
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (wallpapers && wallpapers.length > 0) {
+      // small delay = smoother UX
+      setTimeout(() => setLoading(false), 300);
+    }
+  }, [wallpapers]);
+
+  return (
+    <div className="px-4 md:px-8 pt-10 text-white">
+
+      {/* 🔥 HEADING */}
+      <SubHeading
+        heading="Regional Systems"
+        color="text-(--text)"
+      />
+
+      {/* 🔥 GRID */}
+      <div className="
+        mt-4
+        grid 
+        grid-cols-1 
+        sm:grid-cols-2 
+        md:grid-cols-3 
+        lg:grid-cols-4 
+        gap-5
+      ">
+
+        {/* 🧊 SKELETON */}
+        {loading &&
+          Array.from({ length: 4 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-[170px] rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
+            >
+              {/* shimmer */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-[shimmer_1.5s_infinite]" />
+            </div>
+          ))
+        }
+
+        {/* 🔥 REAL DATA */}
+        {!loading &&
+          wallpapers
+            .filter((w) => w.category === "regional-system")
+            .sort((a, b) => parseFloat(b.name) - parseFloat(a.name))
+            .slice(0, 4)
+            .map((item, index) => {
+              const isLast = index === 3;
+
+              return (
+                <div
+                  key={item._id}
+                  onClick={() =>
+                    isLast
+                      ? navigate("/regional-systems")
+                      : navigate(`/wallpaper/${item._id}`)
+                  }
+                  className="h-[170px] relative rounded-2xl overflow-hidden group cursor-pointer"
+                >
+                  {/* IMAGE */}
+                  <img
+                    src={item.imageUrl}
+                    alt={item.name}
+                    className={`
+                      w-full h-full object-cover transition duration-500
+                      ${isLast ? "blur-sm scale-110" : "group-hover:scale-110"}
+                    `}
+                  />
+
+                  {/* GRADIENT */}
+                  <div
+                    className={`
+                      absolute inset-0 bg-gradient-to-t 
+                      ${
+                        isLast
+                          ? "from-black/80 via-black/60 to-black/40"
+                          : "from-black/80 via-black/30 to-transparent"
+                      }
+                      transition
+                    `}
+                  />
+
+                  {/* NORMAL CARD */}
+                  {!isLast && (
+                    <div className="absolute inset-0 flex flex-col justify-end p-4">
+                      <h3 className="text-lg font-semibold">{item.name}</h3>
+
+                      <p className="text-xs text-white/70">
+                        {item.tribe}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* VIEW ALL CARD */}
+                  {isLast && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                      <h3 className="text-lg font-semibold mb-2">
+                        View All
+                      </h3>
+
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate("/regional-systems");
+                        }}
+                        className="
+                          px-4 py-1.5 text-sm rounded-full
+                          bg-white/10 border border-white/20
+                          hover:bg-white/20 transition
+                        "
+                      >
+                        Explore →
+                      </button>
+                    </div>
+                  )}
+
+                  {/* BORDER */}
+                  <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
+                </div>
+              );
+            })}
+      </div>
+    </div>
+  );
+}
+
+export default RegionalSystemSection;

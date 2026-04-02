@@ -1,10 +1,43 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import SubHeading from "../components/SubHeading";
+import { ArrowDownToLine, Link, Check, Expand } from "lucide-react";
+import { FaRegHeart, FaHeart } from "react-icons/fa";
+import { isLiked, toggleLike } from "../utils/likes";
+import { addDownload } from "../utils/downloads";
 
 function WallpaperDetail() {
   const { id } = useParams();
-  const [wallpaper, setWallpaper] = useState(null);
 
+  const [wallpaper, setWallpaper] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const [liked, setLiked] = useState(false);
+
+  const [viewport, setViewport] = useState({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  });
+
+  // 🔥 LIKE STATUS
+  useEffect(() => {
+    if (id) setLiked(isLiked(id));
+  }, [id]);
+
+  function handleLike() {
+    if (!wallpaper) return;
+
+    const updated = toggleLike({
+      _id: String(wallpaper._id),
+      imageUrl: wallpaper.imageUrl,
+      name: wallpaper.name,
+      resolution: wallpaper.resolution,
+      file: wallpaper.file,
+    });
+
+    setLiked(updated.some((item) => item._id === String(wallpaper._id)));
+  }
+
+  // 🔥 FETCH
   useEffect(() => {
     async function fetchWallpaper() {
       try {
@@ -15,101 +48,286 @@ function WallpaperDetail() {
         console.error(err);
       }
     }
-
     fetchWallpaper();
   }, [id]);
 
+  // 🔥 SHARE
+  function handleShare() {
+    navigator.clipboard.writeText(window.location.href);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  // 🔥 VIEWPORT TRACK
+  useEffect(() => {
+    const handleResize = () => {
+      setViewport({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // 🔥 DOWNLOAD ORIGINAL
+async function handleDownload(url, filename = "wallpaper.jpg") {
+  try {
+    const res = await fetch(url);
+    const blob = await res.blob();
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // 📥 Add to download history
+    addDownload(wallpaper, {
+      resolution: wallpaper.resolution || "Original",
+      type: "original",
+    });
+  } catch (err) {
+    console.error("Download failed", err);
+  }
+}
+
+  // 🔥 RESIZE DOWNLOAD
+function resizeAndDownload(url, width, height) {
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.src = url;
+
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, width, height);
+
+    canvas.toBlob((blob) => {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      const customResolution = `${width}x${height}`;
+      link.download = `wallpaper-${customResolution}.jpg`;
+      link.click();
+
+      // 📥 Add to download history with custom resolution
+      addDownload(wallpaper, {
+        resolution: customResolution,
+        type: "resized",
+      });
+    }, "image/jpeg", 0.95);
+  };
+}
+
   if (!wallpaper) {
     return (
-      <div className="h-screen flex items-center justify-center text-white">
+      <div className="h-screen flex items-center justify-center text-white text-lg">
         Loading...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-(--bg) text-(--text) p-4 md:p-10">
-  <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-10">
+    <div className="bg-(--bg) text-(--text) px-4 md:px-6 py-6">
 
-    {/* 🖼 IMAGE (70%) */}
-    <div className="md:w-[70%] flex items-center justify-center">
-      <div className="w-full flex items-center justify-center">
-        <img
-          src={wallpaper.imageUrl}
-          alt={wallpaper.name}
-          className="max-w-full max-h-[80vh] object-contain rounded-2xl shadow-xl"
-        />
-      </div>
-    </div>
+      {/* 🔥 TOP SECTION */}
+      <div className="w-full flex flex-col lg:flex-row gap-8">
 
-    {/* 📄 DETAILS (30%) */}
-    <div className="md:w-[30%] flex flex-col gap-6">
+        {/* 🖼 IMAGE */}
+        <div className="w-full lg:w-[80%] flex flex-col items-center">
+          <div className="relative w-full flex items-center justify-center group">
+            <img
+              src={wallpaper.imageUrl}
+              alt={wallpaper.name}
+              className="max-w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl transition duration-300 group-hover:scale-[1.01]"
+            />
+          </div>
+        </div>
 
-      <h1 className="text-3xl font-bold">
-        {wallpaper.name}
-      </h1>
+        {/* 📄 DETAILS */}
+        <div className="w-full lg:w-[20%] flex flex-col gap-8">
 
-      <p className="text-white/60">
-        Region: {wallpaper.region || "Unknown"}
-      </p>
+          {/* TITLE */}
+          <div>
+            <h1 className="text-3xl font-bold tracking-wide">
+              {wallpaper.name}
+            </h1>
+            <p className="text-(--text)/50 text-sm mt-1">
+              {(wallpaper.tribe || wallpaper.category || "Unknown").toUpperCase()}
+            </p>
+          </div>
 
-      <p className="text-white/60">
-        Resolution: {wallpaper.resolution || "HD"}
-      </p>
+          {/* INFO GRID */}
+          <div className="grid grid-cols-2 gap-4 text-sm">
+            <div className="bg-(--text)/10 p-3 rounded-xl">
+              <p className="text-(--text)/50">Region</p>
+              <p className="font-medium">{wallpaper.region || "Unknown"}</p>
+            </div>
 
-      {/* TAGS */}
-      <div>
-        <p className="text-white/60 mb-2">Tags</p>
-        <div className="flex flex-wrap gap-2">
-          {(wallpaper.tags || []).map((tag, i) => (
-            <span
-              key={i}
-              className="px-3 py-1 text-xs rounded-full bg-white/10 border border-white/10"
+            <div className="bg-(--text)/10 p-3 rounded-xl">
+              <p className="text-(--text)/50">Resolution</p>
+              <p className="font-medium">
+                {wallpaper.is4K ? "4K" : wallpaper.resolution || "HD"}
+              </p>
+            </div>
+
+            <div className="bg-(--text)/10 p-3 rounded-xl">
+              <p className="text-(--text)/50">File Size</p>
+              <p className="font-medium">
+                {wallpaper.file?.size ? `${wallpaper.file.size} MB` : "—"}
+              </p>
+            </div>
+
+            <div className="bg-(--text)/10 p-3 rounded-xl">
+              <p className="text-(--text)/50">Added</p>
+              <p className="font-medium">
+                {new Date(wallpaper.createdAt).toLocaleDateString()}
+              </p>
+            </div>
+          </div>
+
+          {/* 🏷 TAGS */}
+          <div>
+            <div className="flex flex-wrap gap-2">
+              {(wallpaper.tags || []).map((tag, i) => (
+                <span
+                  key={i}
+                  className="px-3 py-1 text-xs rounded-full bg-(--text)/10 border border-white/10 hover:bg-white/20 transition"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* ⚡ ACTIONS */}
+          <div className="flex flex-col gap-4">
+
+            {/* VIEW */}
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href={wallpaper.imageUrl}
+              className="group py-3 rounded-xl font-medium 
+              bg-(--bg)
+              border border-gray-300
+              text-(--text)
+              hover:bg-black/5 dark:hover:bg-white/5
+              transition-all duration-300 active:scale-[0.97]"
             >
-              {tag}
-            </span>
-          ))}
+              <span className="flex items-center justify-center gap-2">
+                <Expand size={20} />
+                View Fullscreen
+              </span>
+            </a>
+
+            {/* LIKE */}
+            <button
+              onClick={handleLike}
+              className="group py-3 rounded-xl font-medium 
+              bg-(--bg)
+              border border-gray-300
+              text-(--text)
+              hover:bg-black/5 dark:hover:bg-white/5
+              transition-all duration-300 active:scale-[0.97]"
+            >
+              <span className="flex items-center justify-center gap-2">
+                {liked ? (
+                  <FaHeart className="text-red-500 scale-110" />
+                ) : (
+                  <FaRegHeart />
+                )}
+                {liked ? "Saved" : "Add to Favourites"}
+              </span>
+            </button>
+
+            {/* DOWNLOAD ORIGINAL */}
+            <button
+              onClick={() =>
+                handleDownload(wallpaper.imageUrl, wallpaper.name)
+              }
+              className="group py-3 rounded-xl font-medium 
+              bg-(--text) text-(--bg)
+              transition-all duration-300 
+              hover:opacity-90 active:scale-[0.97]
+              flex items-center justify-center gap-2"
+            >
+              <ArrowDownToLine size={20} />
+              Download Original
+            </button>
+
+            {/* SHARE */}
+            <button
+              onClick={handleShare}
+              className="group py-3 rounded-xl font-medium 
+              bg-(--bg)
+              border border-gray-300
+              text-(--text)
+              hover:bg-black/5 dark:hover:bg-white/5
+              transition-all duration-300 active:scale-[0.97]"
+            >
+              <span className="flex items-center justify-center gap-2">
+                {copied ? <Check size={20} /> : <Link size={20} />}
+                {copied ? "Copied" : "Share Link"}
+              </span>
+            </button>
+
+          </div>
         </div>
       </div>
 
-      {/* ACTIONS */}
-      <div className="flex flex-col gap-3 mt-auto">
+      {/* 🔽 DOWNLOAD OPTIONS (FULL WIDTH BELOW EVERYTHING) */}
+      <div className="mt-4 w-full flex flex-col items-center">
 
-        {/* 👁 FULL SCREEN */}
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href={wallpaper.imageUrl}
-          className="bg-white text-black py-2 rounded-lg text-center font-medium hover:bg-gray-200 transition"
-        >
-          View in full screen
-        </a>
+  {/* 🔥 HEADER */}
+  <div className="text-center max-w-xl">
+    <p className="text-sm text-white/50 mt-1">
+      Choose a resolution
+    </p>
+  </div>
 
-        {/* ⬇ DOWNLOAD */}
-        <a
-          href={wallpaper.imageUrl}
-          download
-          className="bg-white text-black py-2 rounded-lg text-center font-medium hover:bg-gray-200 transition"
-        >
-          Download
-        </a>
+  {/* 🔽 DOWNLOAD OPTIONS */}
+  <div className="flex flex-wrap gap-3 justify-center 
+  p-4 rounded-2xl w-full max-w-3xl">
 
-        {/* 🔗 SHARE */}
-        <button
-          onClick={() => {
-            navigator.clipboard.writeText(window.location.href);
-            alert("Link copied!");
-          }}
-          className="bg-white/10 py-2 rounded-lg hover:bg-white/20 transition"
-        >
-          🔗 Share
-        </button>
+    <button
+      onClick={() => resizeAndDownload(wallpaper.imageUrl, 1920, 1080)}
+      className="px-4 py-2 rounded-lg bg-(--text)/10 hover:bg-(--text)/20 text-sm transition"
+    >
+      FHD (1920 x 1080)
+    </button>
 
-      </div>
+    <button
+      onClick={() => resizeAndDownload(wallpaper.imageUrl, 3840, 2160)}
+      className="px-4 py-2 rounded-lg bg-(--text)/10 hover:bg-(--text)/20 text-sm transition"
+    >
+      4K (3840 x 2160)
+    </button>
 
-    </div>
+    <button
+      onClick={() =>
+        resizeAndDownload(
+          wallpaper.imageUrl,
+          viewport.width,
+          viewport.height
+        )
+      }
+      className="px-4 py-2 rounded-lg bg-green-500 hover:bg-green-600 text-sm text-white font-medium transition"
+    >
+      For your screen ({viewport.width}×{viewport.height})
+    </button>
+
   </div>
 </div>
+
+      <SubHeading heading="Related Wallpapers" color="text-(--text)" />
+    </div>
   );
 }
 

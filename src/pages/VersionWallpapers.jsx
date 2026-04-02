@@ -10,14 +10,15 @@ function VersionWallpapers({ wallpapers }) {
       {/* 🔥 HEADING */}
       <div className="flex items-center justify-between mb-6">
         <SubHeading
-        heading="Version Wallpapers"
-        color="text-(--text)"
-        padding="px-0"
-      />
+          heading="Version Wallpapers"
+          color="text-(--text)"
+          padding="px-0"
+        />
 
-        <button className="text-sm text-white/50">Sort here</button>
       </div>
 
+        <button className="text-sm text-white/50">Sort here</button>
+        
       {/* 🔥 GRID */}
       <div
         className="
@@ -31,7 +32,7 @@ function VersionWallpapers({ wallpapers }) {
       >
         {/* using false rn cause dont have Version wallpaers in db */}
         {wallpapers
-          .filter((w) => w.category === "region")
+          .filter((w) => w.category === "version")
           .sort((a, b) => parseFloat(b.name) - parseFloat(a.name))
           .map((item) => (
             <div
@@ -47,16 +48,37 @@ function VersionWallpapers({ wallpapers }) {
               />
 
               {/* GRADIENT */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:from-black/90 transition" />
+              {/* 🌑 GRADIENT */}
+<div className="
+  absolute inset-0 
+  bg-gradient-to-t 
+  from-black/80 via-black/40 to-transparent
+  opacity-0 group-hover:opacity-100
+  transition duration-300
+" />
 
-              {/* CONTENT */}
-              <div className="absolute inset-0 flex flex-col justify-end p-4">
-                <h3 className="text-lg font-semibold">{item.name}</h3>
+{/* 🎯 CONTENT */}
+<div className="absolute inset-0 flex flex-col justify-end p-4">
 
-                <p className="text-xs text-white/70">
-                  {item.region} • {item.resolution}
-                </p>
-              </div>
+  <h3 className="
+    text-lg font-semibold text-white
+    opacity-0 group-hover:opacity-100
+    translate-y-2 group-hover:translate-y-0
+    transition duration-300
+  ">
+    {item.name}
+  </h3>
+
+  <p className="
+    text-xs text-white/70
+    opacity-0 group-hover:opacity-100
+    translate-y-3 group-hover:translate-y-0
+    transition duration-300
+  ">
+    {item.resolution}  1234 x 1234 px
+  </p>
+
+</div>
 
               {/* HOVER BORDER */}
               <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />

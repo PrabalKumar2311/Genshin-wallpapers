@@ -1,4 +1,90 @@
+import SubHeading from "../components/SubHeading";
+import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { getLikedWallpapers } from "../utils/likes";
+import { HeartOff } from "lucide-react";
+
 function Liked() {
-  return <div className="p-6">❤️ Liked Wallpapers</div>;
+  const navigate = useNavigate();
+  const [likedWallpapers, setLikedWallpapers] = useState([]);
+
+  // 🔥 INITIAL LOAD
+  useEffect(() => {
+    setLikedWallpapers(getLikedWallpapers());
+  }, []);
+
+  // 🔥 REFRESH WHEN USER RETURNS
+  useEffect(() => {
+    const handleFocus = () => {
+      setLikedWallpapers(getLikedWallpapers());
+    };
+
+    window.addEventListener("focus", handleFocus);
+    return () => window.removeEventListener("focus", handleFocus);
+  }, []);
+
+  return (
+    <div className="px-4 md:px-8 py-10">
+      
+      {/* 🔥 HEADING */}
+      <div className="flex items-center justify-between mb-6">
+        <SubHeading
+          heading="Liked Wallpapers"
+          color="text-(--text)"
+          padding="px-0"
+        />
+      </div>
+
+      {/* 🔥 GRID */}
+      <div className="
+        grid 
+        grid-cols-1 
+        sm:grid-cols-2 
+        md:grid-cols-3 
+        gap-5
+      ">
+
+        {likedWallpapers.length === 0 ? (
+          <div className="col-span-full flex flex-row items-center justify-center gap-5 text-white/40 py-20">
+            <HeartOff size={30} className="opacity-70" />
+            <p>No liked wallpapers yet</p>
+          </div>
+        ) : (
+          likedWallpapers.map((item) => (
+            <div
+              onClick={() => navigate(`/wallpaper/${item._id}`)}
+              key={item._id}
+              className="h-[250px] relative rounded-2xl overflow-hidden group cursor-pointer"
+            >
+              <img
+                src={item.imageUrl}
+                alt={item.name}
+                className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+              />
+
+              {/* OVERLAY */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-300" />
+
+              {/* TEXT */}
+              <div className="absolute inset-0 flex flex-col justify-end p-4">
+                <h3 className="text-lg font-semibold text-white opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition duration-300">
+                  {item.name}
+                </h3>
+
+                <p className="text-xs text-white/70 opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition duration-300">
+                  {item.file?.resolution}px
+                </p>
+              </div>
+
+              {/* BORDER */}
+              <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
+            </div>
+          ))
+        )}
+
+      </div>
+    </div>
+  );
 }
+
 export default Liked;
