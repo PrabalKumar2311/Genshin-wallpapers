@@ -1,26 +1,64 @@
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
+import Hero from "./components/Hero";
 import Masonry from "./components/Masonry";
-import { wallpapers } from "./data";
+
+import Home from "./pages/Home";
+import Liked from "./pages/Liked";
+import Downloads from "./pages/Downloads";
+import Regions from "./components/Regions";
+// import History from "./pages/History";
+
+import { useEffect, useState, useLayoutEffect } from "react";
+import { Routes, Route } from "react-router-dom";
 
 function App() {
+  const [mode, setMode] = useState(() => {
+    return localStorage.getItem("theme") || "dark";
+  });
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("dark", mode === "dark");
+    localStorage.setItem("theme", mode);
+  }, [mode]);
+
+  const [wallpapers, setWallpapers] = useState([]);
+
+  useEffect(() => {
+    async function fetchWallpapers() {
+      const res = await fetch("http://localhost:3000/wallpapers");
+      const data = await res.json();
+      setWallpapers(data);
+    }
+    fetchWallpapers();
+  }, []);
+
   return (
-    <div className="bg-[#0f0f0f] min-h-screen text-white">
-      {/* Navbar */}
-      <div className="sticky top-0 z-50 bg-[#0f0f0f]/80 backdrop-blur-md border-b border-white/10">
-        <div className="flex items-center justify-between px-4 md:px-8 py-4">
-          <h1 className="text-xl md:text-2xl font-bold tracking-wide">
-            Genshin Walls
-          </h1>
+    <div className="flex bg-(--bg) text-(--text) min-h-screen transition-colors duration-500">
+      {/* <img src="./public"/> */}
 
-          <input
-            type="text"
-            placeholder="Search wallpapers..."
-            className="hidden md:block bg-white/10 px-4 py-2 rounded-full text-sm outline-none focus:ring-2 focus:ring-white/30"
+      <Sidebar mode={mode} setMode={setMode} />
+
+      <div className="flex-1">
+        <Navbar mode={mode} />
+
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <Hero />
+                <Regions/>
+                <Masonry images={wallpapers} setWallpapers={setWallpapers} />
+              </>
+            }
           />
-        </div>
-      </div>
+          <Route path="/liked" element={<Liked />} />
+          <Route path="/downloads" element={<Downloads />} />
+          {/* <Route path="/history" element={<History />} /> */}
+        </Routes>
 
-      {/* Masonry */}
-      <Masonry images={wallpapers} />
+      </div>
     </div>
   );
 }

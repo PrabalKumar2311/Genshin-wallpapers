@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  scrollbar-width: none;
+}
+
+
+body {
+  -ms-overflow-style: none;
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+
+/* Global mode values */
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --surface: rgba(255, 255, 255,0.001);
+  --tag-bg: #111111;
+  --tag-text: #ffffff;
+}
+
+.dark {
+  --bg: #0b0b0c;
+  --text: #ffffff;
+  --surface: rgba(17, 17, 19, 0.6);
+  
+  --tag-bg: #e4e4e7;
+  --tag-text: #111111;
+}
