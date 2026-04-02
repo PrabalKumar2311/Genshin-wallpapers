@@ -49,24 +49,40 @@ function App() {
             path="/"
             element={
               <>
-                <Hero />
-                <VersionSection wallpapers={wallpapers}/>
-                <Regions mode={mode}/>
-                <Masonry images={wallpapers} setWallpapers={setWallpapers} />
+                <section>
+                  <Hero />
+                </section>
+
+                <section>
+                  <VersionSection wallpapers={wallpapers} />
+                </section>
+
+                <section>
+                  <Regions mode={mode} />
+                </section>
+                
+                <section>
+                  <Masonry images={wallpapers} setWallpapers={setWallpapers} />
+                </section>
               </>
             }
           />
           <Route path="/liked" element={<Liked />} />
           <Route path="/downloads" element={<Downloads />} />
 
-          <Route path="/trending" element={<h1 className="p-10">Trending Page</h1>} />
+          <Route
+            path="/trending"
+            element={<h1 className="p-10">Trending Page</h1>}
+          />
           <Route path="/4k" element={<h1 className="p-10">4K Wallpapers</h1>} />
           <Route path="/regions" element={<Regions mode={mode} />} />
-          <Route path="/version" element={<VersionWallpapers mode={mode} wallpapers={wallpapers} />} />
+          <Route
+            path="/version"
+            element={<VersionWallpapers mode={mode} wallpapers={wallpapers} />}
+          />
 
           <Route path="/wallpaper/:id" element={<WallpaperDetail />} />
         </Routes>
-
       </div>
     </div>
   );

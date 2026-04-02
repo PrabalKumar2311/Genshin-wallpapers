@@ -1,4 +1,4 @@
-import React from "react";
+import SubHeading from "../components/SubHeading";
 // import { wallpapers } from "../data";
 import { useNavigate } from "react-router-dom";
 
@@ -9,9 +9,11 @@ function VersionWallpapers({ wallpapers }) {
     <div className="px-4 md:px-8 py-10">
       {/* 🔥 HEADING */}
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl md:text-3xl font-semibold tracking-wide">
-          ✨ Version Wallpapers
-        </h2>
+        <SubHeading
+        heading="Version Wallpapers"
+        color="text-(--text)"
+        padding="px-0"
+      />
 
         <button className="text-sm text-white/50">Sort here</button>
       </div>
@@ -23,7 +25,7 @@ function VersionWallpapers({ wallpapers }) {
         grid-cols-1 
         sm:grid-cols-2 
         md:grid-cols-3 
-        lg:grid-cols-4 
+
         gap-5
       "
       >
@@ -35,7 +37,7 @@ function VersionWallpapers({ wallpapers }) {
             <div
               onClick={() => navigate(`/wallpaper/${item._id}`)}
               key={item._id}
-              className="h-[170px] relative rounded-2xl overflow-hidden group cursor-pointer"
+              className="h-[250px] relative rounded-2xl overflow-hidden group cursor-pointer"
             >
               {/* IMAGE */}
               <img

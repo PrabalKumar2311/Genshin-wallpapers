@@ -1,48 +1,52 @@
 import { motion } from "framer-motion";
 import { regions } from "../data";
+import SubHeading from "./SubHeading";
 
-function Regions({mode}) {
-
+function Regions({ mode }) {
   return (
-    <div className="p-6 md:p-10 min-h-screen">
-
+    <div className="p-10 min-h-screen">
       {/* 🔥 TITLE */}
-      <h1 className="text-3xl md:text-4xl font-semibold tracking-wide mb-10">
-        Explore Regions ✨
-      </h1>
+      <SubHeading
+        heading="Regions"
+        color="text-(--text)"
+        padding="px-0"
+      />
 
       {/* 🎴 GRID */}
-      <div className="grid grid-cols-12 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-4">
         {regions.map((region, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-            className="group relative rounded-2xl overflow-hidden cursor-pointer shadow-xl"
+            transition={{ delay: i * 0.2 }}
+            className="group relative rounded-2xl overflow-hidden cursor-pointer 
+                       shadow-[0_10px_25px_rgba(0,0,0,0.4)] "
           >
-
             {/* 🌄 BACKGROUND */}
             <img
               src={region.image}
               alt={region.name}
-              className="w-full h-[300px] object-cover transition-transform duration-400 group-hover:scale-110"
+              className="w-full h-[350px] object-cover transition-transform duration-400 group-hover:scale-110"
             />
 
             {/* 🌑 CINEMATIC OVERLAY */}
-            <div className={`absolute inset-0 ${mode === "dark" ? "bg-gradient-to-t from-black/70 via-black/40 to-transparent" : ""} transition-colors duration-550`} />
+            <div
+              className={`absolute inset-0 ${mode === "dark" ? "bg-gradient-to-t from-black/70 via-black/40 to-transparent" : ""} transition-colors duration-550`}
+            />
 
             {/* ✨ GLOW BORDER */}
-            <div className={`absolute inset-0 rounded-2xl border border-white/10 
+            <div
+              className={`absolute inset-0 rounded-2xl border border-white/10 
               ${mode === "dark" ? "group-hover:border-yellow-400/40" : "group-hover:border-yellow-400"} 
-              transition duration-300`} />
+              transition duration-300`}
+            />
 
             {/* 💫 GOLD LIGHT GLOW */}
             <div className="absolute inset-0 opacity-0 group-hover:opacity-90 transition duration-500 bg-[radial-gradient(circle_at_center,rgba(255,215,0,0.2),transparent_70%)]" />
 
             {/* 🌟 CONTENT */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center mt-10">
-
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
               {/* 🏵️ LOGO */}
               <img
                 src={region.logo}
@@ -51,7 +55,7 @@ function Regions({mode}) {
               />
 
               {/* 🏷️ NAME */}
-              <h2 className="text-white text-2xl tracking-[0.25em] font-semibold uppercase">
+              <h2 className="text-white text-lg sm:text-xl md:text-2xl tracking-[0.25em] font-bold uppercase">
                 {region.name}
               </h2>
 
@@ -60,8 +64,6 @@ function Regions({mode}) {
             </div>
 
             {/* 🌟 LIGHT SWEEP (GENSHIN STYLE) */}
-            
-
           </motion.div>
         ))}
       </div>
