@@ -9,7 +9,7 @@ function Regions({ mode }) {
     <div className="py-10 px-4 md:px-8">
       <SubHeading heading="Regions" color="text-(--text)" padding="px-0" />
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-4 ">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 mt-4 ">
         {regions.map((region, i) => (
           <div
             key={i}

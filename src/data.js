@@ -132,7 +132,7 @@ import NodkraiLogo from "../public/regions/logos/NodkraiLogo.PNG";
 
 export const regions = [
     {
-      name: "Mondstadt",
+      name: "Monstadt",
       image:
         Monstadt,
       logo:

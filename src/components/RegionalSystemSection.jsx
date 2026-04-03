@@ -25,8 +25,8 @@ function RegionalSystemSection({ wallpapers }) {
         grid 
         grid-cols-1 
         sm:grid-cols-2 
-        md:grid-cols-3 
-        lg:grid-cols-4 
+        lg:grid-cols-3
+        xl:grid-cols-4 
         gap-5
       "
       >
@@ -35,7 +35,7 @@ function RegionalSystemSection({ wallpapers }) {
           Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="h-50 rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
+              className="h-60 md:h-60 xl:h-50 rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
             >
               {/* shimmer */}
               <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent animate-[shimmer_1.5s_infinite]" />
@@ -59,7 +59,7 @@ function RegionalSystemSection({ wallpapers }) {
                       ? navigate("/regional-systems")
                       : navigate(`/wallpaper/${item._id}`)
                   }
-                  className="h-50 relative rounded-2xl overflow-hidden group cursor-pointer"
+                  className="h-60 md:h-60 xl:h-50 relative rounded-2xl overflow-hidden group cursor-pointer"
                 >
                   {/* IMAGE */}
                   <img
@@ -107,7 +107,7 @@ function RegionalSystemSection({ wallpapers }) {
       opacity-0 group-hover:opacity-100
     "
                       >
-                        {item.tribe}
+                        {item.tribe || `${item.file?.resolution} px`}
                       </p>
                     </div>
                   )}

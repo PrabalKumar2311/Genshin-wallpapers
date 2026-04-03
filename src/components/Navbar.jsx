@@ -13,6 +13,7 @@ function Navbar({ wallpapers, mode }) {
   const location = useLocation();
 
   const navItems = [
+    { label: "All", path: "/all" },
     { label: "Trending", path: "/trending" },
     { label: "4K", path: "/4k" },
     { label: "Scenery", path: "/scenery" },

@@ -22,6 +22,8 @@ import WallpaperDetail from "./pages/WallpaperDetail";
 import FourK from "./pages/FourK";
 import SearchResults from "./pages/SearchResults";
 import RegionWallpapers from "./pages/RegionWallpapers";
+import All from "./pages/All";
+import Scenery from "./pages/Scenery";
 
 function App() {
   const [mode, setMode] = useState(() => {
@@ -92,6 +94,8 @@ function App() {
               </>
             }
           />
+          <Route path="/all" element={<All wallpapers={wallpapers} />} />
+          <Route path="/scenery" element={<Scenery wallpapers={wallpapers} />} />
           <Route path="/liked" element={<Liked />} />
           <Route path="/downloads" element={<Downloads />} />
           <Route path="/history" element={<History />} />

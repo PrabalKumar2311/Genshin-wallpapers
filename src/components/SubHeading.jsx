@@ -3,7 +3,7 @@ function SubHeading({ heading, color = "text-black" }) {
     <div className="flex items-center w-full my-8">
 
       {/* LEFT LINE */}
-      <div className="flex-1 h-px bg-current opacity-40" />
+      <div className="flex-1 h-px bg-(--text) opacity-40" />
 
       {/* TEXT */}
       <h1
@@ -13,7 +13,7 @@ function SubHeading({ heading, color = "text-black" }) {
       </h1>
 
       {/* RIGHT LINE */}
-      <div className="flex-1 h-px bg-current opacity-40" />
+      <div className="flex-1 h-px bg-(--text) opacity-40" />
 
     </div>
   );
