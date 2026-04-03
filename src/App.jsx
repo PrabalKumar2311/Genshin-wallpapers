@@ -14,6 +14,7 @@ import RegionalSystemSection from "./components/RegionalSystemSection";
 import RegionalSystems from "./pages/RegionSystems";
 import WallpaperDetail from "./pages/WallpaperDetail";
 import FourK from "./pages/FourK";
+import SearchResults from "./pages/SearchResults";
 
 import { useEffect, useState, useLayoutEffect } from "react";
 import { Routes, Route } from "react-router-dom";
@@ -39,6 +40,8 @@ function App() {
     fetchWallpapers();
   }, []);
 
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
     <div className="flex bg-(--bg) text-(--text) min-h-screen transition-colors duration-500">
       {/* <img src="./public"/> */}
@@ -46,7 +49,7 @@ function App() {
       <Sidebar mode={mode} setMode={setMode} />
 
       <div className="flex-1">
-        <Navbar mode={mode} />
+        <Navbar wallpapers={wallpapers} mode={mode} />
 
         <Routes>
           <Route
@@ -79,6 +82,7 @@ function App() {
           <Route path="/liked" element={<Liked />} />
           <Route path="/downloads" element={<Downloads />} />
           <Route path="/history" element={<History />} />
+          <Route path="/search" element={<SearchResults wallpapers={wallpapers} />} />
 
           <Route
             path="/trending"

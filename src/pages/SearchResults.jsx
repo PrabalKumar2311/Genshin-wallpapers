@@ -1,0 +1,62 @@
+import { useLocation, useNavigate } from "react-router-dom";
+
+function SearchResults({ wallpapers }) {
+  const { search } = useLocation();
+  const navigate = useNavigate();
+
+  const query = new URLSearchParams(search).get("q")?.toLowerCase() || "";
+
+  const results = wallpapers.filter((w) => {
+    return (
+      w.name?.toLowerCase().includes(query) ||
+      w.category?.toLowerCase().includes(query) ||
+      w.region?.toLowerCase().includes(query) ||
+      w.tags?.some((tag) => tag.toLowerCase().includes(query)) ||
+      (query.includes("4k") && w.is4K)
+    );
+  });
+
+  return (
+    <div className="px-4 md:px-8 py-10">
+
+      {/* 🔥 HEADING */}
+      <h1 className="text-2xl font-bold mb-6">
+        Showing results for {query}
+        <span className="text-(--text)/50 pl-2">
+          ({results.length} {results.length === 1 ? "result" : "results"})
+        </span>
+      </h1>
+
+      {/* GRID */}
+      {results.length === 0 ? (
+        <p className="text-white/50">No results found</p>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+
+          {results.map((item) => (
+            <div
+              key={item._id}
+              onClick={() => navigate(`/wallpaper/${item._id}`)}
+              className="h-[250px] relative rounded-2xl overflow-hidden group cursor-pointer"
+            >
+              <img
+                src={item.imageUrl}
+                alt={item.name}
+                className="w-full h-full object-cover group-hover:scale-110 transition"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 opacity-0 group-hover:opacity-100 transition" />
+
+              <div className="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition">
+                <h3>{item.name}</h3>
+              </div>
+            </div>
+          ))}
+
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default SearchResults;

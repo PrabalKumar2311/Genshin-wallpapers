@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { regions } from "../data";
 import SubHeading from "./SubHeading";
 
@@ -15,13 +14,10 @@ function Regions({ mode }) {
       {/* 🎴 GRID */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-4 ">
         {regions.map((region, i) => (
-          <motion.div
+          <div
             key={i}
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.2 }}
             className="group relative rounded-2xl overflow-hidden cursor-pointer 
-                       shadow-[0_10px_25px_rgba(0,0,0,0.4)] "
+                       shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
           >
             {/* 🌄 BACKGROUND */}
             <img
@@ -62,9 +58,7 @@ function Regions({ mode }) {
               {/* ✨ UNDERLINE ANIMATION */}
               <div className="mt-2 h-[2px] w-0 bg-yellow-400 group-hover:w-24 transition-all duration-300" />
             </div>
-
-            {/* 🌟 LIGHT SWEEP (GENSHIN STYLE) */}
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>
