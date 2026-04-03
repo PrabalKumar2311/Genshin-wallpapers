@@ -74,7 +74,7 @@ function Sidebar({ mode, setMode, sidebarOpen, setSidebarOpen }) {
     <>
       {/* Desktop sidebar (always visible on md+) */}
       <div
-  className={`hidden md:flex flex-col justify-between w-16 flex-shrink-0 h-screen sticky top-0 bg-(--bg) border-r ${
+  className={`hidden md:flex flex-col justify-between w-16 shrink-0 h-screen sticky top-0 bg-(--bg) border-r ${
     mode === "dark" ? "border-white/10" : "border-gray-300"
   } transition-colors duration-550 py-4 z-40`}
 >

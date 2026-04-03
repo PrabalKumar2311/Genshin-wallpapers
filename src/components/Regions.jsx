@@ -1,21 +1,19 @@
 import { regions } from "../data";
 import SubHeading from "./SubHeading";
+import { useNavigate } from "react-router-dom";
 
 function Regions({ mode }) {
+  const navigate = useNavigate();
+
   return (
     <div className="py-10 px-4 md:px-8">
-      {/* 🔥 TITLE */}
-      <SubHeading
-        heading="Regions"
-        color="text-(--text)"
-        padding="px-0"
-      />
+      <SubHeading heading="Regions" color="text-(--text)" padding="px-0" />
 
-      {/* 🎴 GRID */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-4 ">
         {regions.map((region, i) => (
           <div
             key={i}
+            onClick={() => navigate(`/region/${region.name.toLowerCase()}`)} // 🔥 IMPORTANT
             className="group relative rounded-2xl overflow-hidden cursor-pointer 
                        shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
           >

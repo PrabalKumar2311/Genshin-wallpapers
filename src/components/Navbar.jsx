@@ -88,7 +88,7 @@ function Navbar({ wallpapers, mode }) {
 
         {/* DESKTOP SEARCH BAR – left side, next to logo */}
         <div className="hidden md:block relative w-80">
-          <div className="flex items-center bg-(--text)/5 border border-(--text)/10 rounded-full px-4 py-2 focus-within:border-yellow-400/40 transition">
+          <div className="flex items-center w-2xl bg-(--text)/5 border border-(--text)/10 rounded-full px-4 py-2 focus-within:border-yellow-400/40 transition">
             <Search size={16} className="text-(--text)/50 mr-2" />
             <input
               value={query}

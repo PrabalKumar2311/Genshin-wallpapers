@@ -4,6 +4,7 @@ import { Routes, Route } from "react-router-dom";
 // Components
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
+import SubHeading from "./components/SubHeading";
 import Hero from "./components/Hero";
 import Masonry from "./components/Masonry";
 import Regions from "./components/Regions";
@@ -20,6 +21,7 @@ import RegionalSystems from "./pages/RegionSystems";
 import WallpaperDetail from "./pages/WallpaperDetail";
 import FourK from "./pages/FourK";
 import SearchResults from "./pages/SearchResults";
+import RegionWallpapers from "./pages/RegionWallpapers";
 
 function App() {
   const [mode, setMode] = useState(() => {
@@ -78,6 +80,13 @@ function App() {
                   <Regions mode={mode} />
                 </section>
                 <section>
+                  <div className="px-4 md:px-8">
+                  <SubHeading
+                    heading="Featured"
+                    color="text-(--text)"
+                    padding="px-4 md:px-8"
+                  />
+                  </div>
                   <Masonry images={wallpapers} setWallpapers={setWallpapers} />
                 </section>
               </>
@@ -89,6 +98,8 @@ function App() {
           <Route
             path="/search"
             element={<SearchResults wallpapers={wallpapers} />}
+          />
+          <Route path="/region/:regionName" element={ <RegionWallpapers wallpapers={wallpapers} setWallpapers={setWallpapers} /> }
           />
           <Route
             path="/trending"
@@ -102,9 +113,7 @@ function App() {
           />
           <Route
             path="/regional-systems"
-            element={
-              <RegionalSystems mode={mode} wallpapers={wallpapers} />
-            }
+            element={<RegionalSystems mode={mode} wallpapers={wallpapers} />}
           />
           <Route path="/wallpaper/:id" element={<WallpaperDetail />} />
         </Routes>

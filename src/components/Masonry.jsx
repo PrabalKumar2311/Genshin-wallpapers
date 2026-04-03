@@ -43,11 +43,11 @@ function Masonry({ images, setWallpapers }) {
 
   return (
     <div className="px-4 md:px-8">
-      <SubHeading
+      {/* <SubHeading
         heading="Featured"
         color="text-(--text)"
         padding="px-4 md:px-8"
-      />
+      /> */}
 
       {/* Masonry Columns */}
       <div className="columns-1 sm:columns-2 md:columns-2 lg:columns-3 gap-4">
