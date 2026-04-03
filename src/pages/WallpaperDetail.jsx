@@ -5,6 +5,7 @@ import { ArrowDownToLine, Link, Check, Expand } from "lucide-react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import { isLiked, toggleLike } from "../utils/likes";
 import { addDownload } from "../utils/downloads";
+import { addView } from "../utils/history";
 
 function WallpaperDetail() {
   const { id } = useParams();
@@ -38,18 +39,20 @@ function WallpaperDetail() {
   }
 
   // 🔥 FETCH
-  useEffect(() => {
-    async function fetchWallpaper() {
-      try {
-        const res = await fetch(`http://localhost:3000/wallpapers/${id}`);
-        const data = await res.json();
-        setWallpaper(data);
-      } catch (err) {
-        console.error(err);
-      }
+useEffect(() => {
+  async function fetchWallpaper() {
+    try {
+      const res = await fetch(`http://localhost:3000/wallpapers/${id}`);
+      const data = await res.json();
+      setWallpaper(data);
+      // 📌 Add to view history
+      addView(data);
+    } catch (err) {
+      console.error(err);
     }
-    fetchWallpaper();
-  }, [id]);
+  }
+  fetchWallpaper();
+}, [id]);
 
   // 🔥 SHARE
   function handleShare() {

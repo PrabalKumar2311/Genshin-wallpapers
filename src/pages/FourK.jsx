@@ -36,7 +36,8 @@ function FourK({ wallpapers }) {
           .sort((a, b) => parseFloat(b.name) - parseFloat(a.name))
           .map((item) => (
             <div
-              onClick={() => navigate(`/4k/${item._id}`)}
+              onClick={() => navigate(`/wallpaper/${item._id}`)}
+              
               key={item._id}
               className="h-[250px] relative rounded-2xl overflow-hidden group cursor-pointer"
             >

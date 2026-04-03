@@ -9,6 +9,7 @@ function Sidebar({ mode, setMode }) {
     { icon: Home, label: "Home", path: "/" },
     { icon: Heart, label: "Liked", path: "/liked" },
     { icon: Download, label: "Downloads", path: "/downloads" },
+    {icon : History, label: "History", path: "/history"}
   ];
 
   return (

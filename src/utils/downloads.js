@@ -18,7 +18,7 @@ export function addDownload(wallpaper, options = {}) {
   const downloads = getDownloads();
 
   const newEntry = {
-    id: Date.now(), // unique ID per download action
+    id: Date.now(),
     _id: wallpaper._id,
     name: wallpaper.name,
     imageUrl: wallpaper.imageUrl,
@@ -30,7 +30,14 @@ export function addDownload(wallpaper, options = {}) {
     downloadedAt: new Date().toISOString(),
   };
 
-  const updated = [newEntry, ...downloads]; // newest first
+  // ❌ remove existing entry with same wallpaper _id
+  const filtered = downloads.filter(
+    (entry) => entry._id !== wallpaper._id
+  );
+
+  // ✅ add new one at top
+  const updated = [newEntry, ...filtered];
+
   localStorage.setItem(KEY, JSON.stringify(updated));
   return updated;
 }

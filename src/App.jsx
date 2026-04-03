@@ -6,6 +6,7 @@ import Masonry from "./components/Masonry";
 import Home from "./pages/Home";
 import Liked from "./pages/Liked";
 import Downloads from "./pages/Downloads";
+import History from "./pages/History";
 import Regions from "./components/Regions";
 import VersionSection from "./components/VersionSection";
 import VersionWallpapers from "./pages/VersionWallpapers";
@@ -64,9 +65,9 @@ function App() {
                   <RegionalSystemSection wallpapers={wallpapers} />
                 </section>
                 
-                <section>
+                {/* <section>
                   <Regions mode={mode} />
-                </section>
+                </section> */}
                 
 
                 <section>
@@ -77,6 +78,7 @@ function App() {
           />
           <Route path="/liked" element={<Liked />} />
           <Route path="/downloads" element={<Downloads />} />
+          <Route path="/history" element={<History />} />
 
           <Route
             path="/trending"

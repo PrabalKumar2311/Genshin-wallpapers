@@ -2,7 +2,7 @@ import SubHeading from "../components/SubHeading";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getLikedWallpapers } from "../utils/likes";
-import { HeartOff } from "lucide-react";
+import { HeartOff, Trash2 } from "lucide-react";
 
 function Liked() {
   const navigate = useNavigate();
@@ -23,6 +23,11 @@ function Liked() {
     return () => window.removeEventListener("focus", handleFocus);
   }, []);
 
+  function handleClearAll() {
+    localStorage.removeItem("liked_wallpapers");
+    setLikedWallpapers([]);
+  }
+
   return (
     <div className="px-4 md:px-8 py-10">
       
@@ -33,6 +38,18 @@ function Liked() {
           color="text-(--text)"
           padding="px-0"
         />
+      </div>
+
+      <div className="flex mb-6 justify-end">
+        {likedWallpapers.length > 0 && (
+          <button
+            onClick={handleClearAll}
+            className="px-4 py-2 rounded-lg text-sm bg-red-500/20 hover:bg-red-500/30 text-red-400 transition flex items-center gap-2"
+          >
+            <Trash2 size={16} />
+            Clear all
+          </button>
+        )}
       </div>
 
       {/* 🔥 GRID */}

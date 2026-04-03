@@ -15,15 +15,12 @@ function RegionalSystemSection({ wallpapers }) {
 
   return (
     <div className="px-4 md:px-8 pt-10 text-white">
-
       {/* 🔥 HEADING */}
-      <SubHeading
-        heading="Regional Systems"
-        color="text-(--text)"
-      />
+      <SubHeading heading="Regional Systems" color="text-(--text)" />
 
       {/* 🔥 GRID */}
-      <div className="
+      <div
+        className="
         mt-4
         grid 
         grid-cols-1 
@@ -31,8 +28,8 @@ function RegionalSystemSection({ wallpapers }) {
         md:grid-cols-3 
         lg:grid-cols-4 
         gap-5
-      ">
-
+      "
+      >
         {/* 🧊 SKELETON */}
         {loading &&
           Array.from({ length: 4 }).map((_, i) => (
@@ -43,8 +40,7 @@ function RegionalSystemSection({ wallpapers }) {
               {/* shimmer */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-[shimmer_1.5s_infinite]" />
             </div>
-          ))
-        }
+          ))}
 
         {/* 🔥 REAL DATA */}
         {!loading &&
@@ -78,22 +74,39 @@ function RegionalSystemSection({ wallpapers }) {
                   {/* GRADIENT */}
                   <div
                     className={`
-                      absolute inset-0 bg-gradient-to-t 
-                      ${
-                        isLast
-                          ? "from-black/80 via-black/60 to-black/40"
-                          : "from-black/80 via-black/30 to-transparent"
-                      }
-                      transition
-                    `}
+    absolute inset-0 bg-gradient-to-t
+    ${
+      isLast
+        ? "from-black/80 via-black/60 to-black/40"
+        : "from-black/80 via-black/30 to-transparent"
+    }
+    opacity-0 group-hover:opacity-100
+    transition duration-300
+  `}
                   />
 
                   {/* NORMAL CARD */}
                   {!isLast && (
-                    <div className="absolute inset-0 flex flex-col justify-end p-4">
-                      <h3 className="text-lg font-semibold">{item.name}</h3>
+                    <div
+                      className="absolute inset-0 flex flex-col justify-end p-4 translate-y-3 group-hover:translate-y-0
+      transition duration-300"
+                    >
+                      <h3
+                        className="
+      text-lg font-semibold text-white
+      opacity-0 group-hover:opacity-100
 
-                      <p className="text-xs text-white/70">
+    "
+                      >
+                        {item.name}
+                      </h3>
+
+                      <p
+                        className="
+      text-xs text-white/70
+      opacity-0 group-hover:opacity-100
+    "
+                      >
                         {item.tribe}
                       </p>
                     </div>
@@ -102,9 +115,7 @@ function RegionalSystemSection({ wallpapers }) {
                   {/* VIEW ALL CARD */}
                   {isLast && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                      <h3 className="text-lg font-semibold mb-2">
-                        View All
-                      </h3>
+                      <h3 className="text-lg font-semibold mb-2">View All</h3>
 
                       <button
                         onClick={(e) => {

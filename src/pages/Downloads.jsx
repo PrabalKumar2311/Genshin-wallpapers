@@ -92,12 +92,6 @@ function Downloads() {
                     {entry.resolution} •{" "}
                     {new Date(entry.downloadedAt).toLocaleString()}
                   </p>
-                  <button
-                    onClick={(e) => handleRemove(entry.id, e)}
-                    className="opacity-0 group-hover:opacity-100 transition bg-black/60 p-1 rounded-full hover:bg-red-500"
-                  >
-                    <Trash2 size={14} />
-                  </button>
                 </div>
               </div>
 
