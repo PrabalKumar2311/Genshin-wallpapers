@@ -71,7 +71,7 @@ function Liked() {
             <div
               onClick={() => navigate(`/wallpaper/${item._id}`)}
               key={item._id}
-              className="h-[250px] relative rounded-2xl overflow-hidden group cursor-pointer"
+              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer"
             >
               <img
                 src={item.imageUrl}
@@ -80,7 +80,7 @@ function Liked() {
               />
 
               {/* OVERLAY */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-300" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-300" />
 
               {/* TEXT */}
               <div className="absolute inset-0 flex flex-col justify-end p-4">

@@ -54,7 +54,7 @@ function Sidebar({ mode, setMode }) {
                   bg-white/10 backdrop-blur-md
                   border border-white/20
                   text-(--text) shadow-lg
-                  opacity-0 translate-x-[-10px]
+                  opacity-0 -translate-x-2.5
                   group-hover:opacity-100 group-hover:translate-x-0
 
                   transition-all duration-300 ease-out
@@ -88,7 +88,7 @@ function Sidebar({ mode, setMode }) {
     bg-white/10 backdrop-blur-md
     border border-white/20
     text-(--text) shadow-lg
-    opacity-0 translate-x-[-10px]
+    opacity-0 -translate-x-2.5
     group-hover:opacity-100 group-hover:translate-x-0
     transition-all duration-300 ease-out whitespace-nowrap
   "

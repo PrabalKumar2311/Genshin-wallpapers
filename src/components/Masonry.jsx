@@ -59,7 +59,7 @@ function Masonry({ images, setWallpapers }) {
           >
             {/* Skeleton */}
             {!loaded[index] && (
-              <div className="w-full h-[250px] rounded-2xl bg-gradient-to-r from-gray-300 via-gray-200 to-gray-300 animate-pulse" />
+              <div className="w-full h-62.5 rounded-2xl bg-linear-to-r from-gray-300 via-gray-200 to-gray-300 animate-pulse" />
             )}
 
             {/* Image */}
@@ -74,7 +74,7 @@ function Masonry({ images, setWallpapers }) {
             {/* Gradient Overlay */}
             <div className="
               absolute inset-0 
-              bg-gradient-to-t 
+              bg-linear-to-t 
               from-black/80 via-black/40 to-transparent
               opacity-0 group-hover:opacity-100
               transition duration-300

@@ -35,10 +35,10 @@ function VersionSection({ wallpapers }) {
           Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="h-[170px] rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
+              className="h-42.5 rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
             >
               {/* shimmer */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-[shimmer_1.5s_infinite]" />
+              <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent animate-[shimmer_1.5s_infinite]" />
             </div>
           ))}
 
@@ -59,7 +59,7 @@ function VersionSection({ wallpapers }) {
                       ? navigate("/version")
                       : navigate(`/wallpaper/${item._id}`)
                   }
-                  className="h-[170px] relative rounded-2xl overflow-hidden group cursor-pointer"
+                  className="h-42.5 relative rounded-2xl overflow-hidden group cursor-pointer"
                 >
                   {/* IMAGE */}
                   <img
@@ -74,7 +74,7 @@ function VersionSection({ wallpapers }) {
                   {/* GRADIENT */}
                   <div
   className={`
-    absolute inset-0 bg-gradient-to-t
+    absolute inset-0 bg-linear-to-t
     ${
       isLast
         ? "from-black/80 via-black/60 to-black/40"

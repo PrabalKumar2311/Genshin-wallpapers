@@ -23,12 +23,12 @@ function Regions({ mode }) {
             <img
               src={region.image}
               alt={region.name}
-              className="w-full h-[350px] object-cover transition-transform duration-400 group-hover:scale-110"
+              className="w-full h-87.5 object-cover transition-transform duration-400 group-hover:scale-110"
             />
 
             {/* 🌑 CINEMATIC OVERLAY */}
             <div
-              className={`absolute inset-0 ${mode === "dark" ? "bg-gradient-to-t from-black/70 via-black/40 to-transparent" : ""} transition-colors duration-550`}
+              className={`absolute inset-0 ${mode === "dark" ? "bg-linear-to-t from-black/70 via-black/40 to-transparent" : ""} transition-colors duration-550`}
             />
 
             {/* ✨ GLOW BORDER */}
@@ -56,7 +56,7 @@ function Regions({ mode }) {
               </h2>
 
               {/* ✨ UNDERLINE ANIMATION */}
-              <div className="mt-2 h-[2px] w-0 bg-yellow-400 group-hover:w-24 transition-all duration-300" />
+              <div className="mt-2 h-0.5 w-0 bg-yellow-400 group-hover:w-24 transition-all duration-300" />
             </div>
           </div>
         ))}
