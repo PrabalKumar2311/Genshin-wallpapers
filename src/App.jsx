@@ -1,23 +1,25 @@
+import { useEffect, useState, useLayoutEffect } from "react";
+import { Routes, Route } from "react-router-dom";
+
+// Components
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import Hero from "./components/Hero";
 import Masonry from "./components/Masonry";
+import Regions from "./components/Regions";
+import VersionSection from "./components/VersionSection";
+import RegionalSystemSection from "./components/RegionalSystemSection";
 
+// Pages
 import Home from "./pages/Home";
 import Liked from "./pages/Liked";
 import Downloads from "./pages/Downloads";
 import History from "./pages/History";
-import Regions from "./components/Regions";
-import VersionSection from "./components/VersionSection";
 import VersionWallpapers from "./pages/VersionWallpapers";
-import RegionalSystemSection from "./components/RegionalSystemSection";
 import RegionalSystems from "./pages/RegionSystems";
 import WallpaperDetail from "./pages/WallpaperDetail";
 import FourK from "./pages/FourK";
 import SearchResults from "./pages/SearchResults";
-
-import { useEffect, useState, useLayoutEffect } from "react";
-import { Routes, Route } from "react-router-dom";
 
 function App() {
   const [mode, setMode] = useState(() => {
@@ -30,6 +32,7 @@ function App() {
   }, [mode]);
 
   const [wallpapers, setWallpapers] = useState([]);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     async function fetchWallpapers() {
@@ -40,16 +43,22 @@ function App() {
     fetchWallpapers();
   }, []);
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-
   return (
     <div className="flex bg-(--bg) text-(--text) min-h-screen transition-colors duration-500">
-      {/* <img src="./public"/> */}
-
-      <Sidebar mode={mode} setMode={setMode} />
+      <Sidebar
+        mode={mode}
+        setMode={setMode}
+        sidebarOpen={sidebarOpen}
+        setSidebarOpen={setSidebarOpen}
+      />
 
       <div className="flex-1">
-        <Navbar wallpapers={wallpapers} mode={mode} />
+        <Navbar
+          wallpapers={wallpapers}
+          mode={mode}
+          sidebarOpen={sidebarOpen}
+          setSidebarOpen={setSidebarOpen}
+        />
 
         <Routes>
           <Route
@@ -59,20 +68,15 @@ function App() {
                 <section>
                   <Hero />
                 </section>
-
                 <section>
                   <VersionSection wallpapers={wallpapers} />
                 </section>
-
                 <section>
                   <RegionalSystemSection wallpapers={wallpapers} />
                 </section>
-                
-                {/* <section>
+                <section>
                   <Regions mode={mode} />
-                </section> */}
-                
-
+                </section>
                 <section>
                   <Masonry images={wallpapers} setWallpapers={setWallpapers} />
                 </section>
@@ -82,8 +86,10 @@ function App() {
           <Route path="/liked" element={<Liked />} />
           <Route path="/downloads" element={<Downloads />} />
           <Route path="/history" element={<History />} />
-          <Route path="/search" element={<SearchResults wallpapers={wallpapers} />} />
-
+          <Route
+            path="/search"
+            element={<SearchResults wallpapers={wallpapers} />}
+          />
           <Route
             path="/trending"
             element={<h1 className="p-10">Trending Page</h1>}
@@ -96,9 +102,10 @@ function App() {
           />
           <Route
             path="/regional-systems"
-            element={<RegionalSystems mode={mode} wallpapers={wallpapers} />}
+            element={
+              <RegionalSystems mode={mode} wallpapers={wallpapers} />
+            }
           />
-
           <Route path="/wallpaper/:id" element={<WallpaperDetail />} />
         </Routes>
       </div>

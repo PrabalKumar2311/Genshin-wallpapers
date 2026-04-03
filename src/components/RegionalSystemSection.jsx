@@ -35,7 +35,7 @@ function RegionalSystemSection({ wallpapers }) {
           Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="h-42.5 rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
+              className="h-50 rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
             >
               {/* shimmer */}
               <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent animate-[shimmer_1.5s_infinite]" />
@@ -59,7 +59,7 @@ function RegionalSystemSection({ wallpapers }) {
                       ? navigate("/regional-systems")
                       : navigate(`/wallpaper/${item._id}`)
                   }
-                  className="h-42.5 relative rounded-2xl overflow-hidden group cursor-pointer"
+                  className="h-50 relative rounded-2xl overflow-hidden group cursor-pointer"
                 >
                   {/* IMAGE */}
                   <img
