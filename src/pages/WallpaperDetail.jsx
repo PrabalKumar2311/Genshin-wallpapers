@@ -19,13 +19,19 @@ function WallpaperDetail({wallpapers}) {
   const relatedWallpapers = useMemo(() => {
   if (!wallpaper || !wallpapers) return [];
 
-  const currentTags = wallpaper.tags || [];
+  const currentTags = (wallpaper.tags || []).map(tag =>
+    tag.toLowerCase().trim()
+  );
 
   return wallpapers
     .map((w) => {
       if (w._id === wallpaper._id) return null;
 
-      const matchCount = (w.tags || []).filter(tag =>
+      const tags = (w.tags || []).map(tag =>
+        tag.toLowerCase().trim()
+      );
+
+      const matchCount = tags.filter(tag =>
         currentTags.includes(tag)
       ).length;
 
