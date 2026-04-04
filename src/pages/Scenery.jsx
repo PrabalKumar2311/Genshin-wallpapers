@@ -17,7 +17,7 @@ function Scenery({ wallpapers }) {
 
       </div>
 
-        <button className="text-sm text-white/50">Sort here</button>
+        {/* <button className="text-sm text-white/50">Sort here</button> */}
         
       {/* 🔥 GRID */}
       <div

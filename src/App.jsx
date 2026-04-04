@@ -4,6 +4,7 @@ import { Routes, Route } from "react-router-dom";
 // Components
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
+import Heading from "./components/Heading";
 import SubHeading from "./components/SubHeading";
 import Hero from "./components/Hero";
 import Masonry from "./components/Masonry";
@@ -12,7 +13,6 @@ import VersionSection from "./components/VersionSection";
 import RegionalSystemSection from "./components/RegionalSystemSection";
 
 // Pages
-import Home from "./pages/Home";
 import Liked from "./pages/Liked";
 import Downloads from "./pages/Downloads";
 import History from "./pages/History";
@@ -24,6 +24,8 @@ import SearchResults from "./pages/SearchResults";
 import RegionWallpapers from "./pages/RegionWallpapers";
 import All from "./pages/All";
 import Scenery from "./pages/Scenery";
+import Trending from "./pages/Trending";
+import Other from "./pages/Other";
 
 function App() {
   const [mode, setMode] = useState(() => {
@@ -70,24 +72,49 @@ function App() {
             element={
               <>
                 <section>
-                  <Hero />
+                  {/* <Hero /> */}
                 </section>
-                <section>
-                  <VersionSection wallpapers={wallpapers} />
-                </section>
-                <section>
-                  <RegionalSystemSection wallpapers={wallpapers} />
-                </section>
-                <section>
-                  <Regions mode={mode} />
-                </section>
+                
                 <section>
                   <div className="px-4 md:px-8">
-                  <SubHeading
-                    heading="Featured"
-                    color="text-(--text)"
-                    padding="px-4 md:px-8"
-                  />
+                    <Heading
+                      heading="Version Wallpapers"
+                      color="text-(--text)"
+                      padding="px-4 md:px-8"
+                    />
+                  </div>
+                  <VersionSection wallpapers={wallpapers} />
+                </section>
+
+                <section>
+                  <div className="px-4 md:px-8">
+                    <Heading
+                      heading="Regional Systems"
+                      color="text-(--text)"
+                      padding="px-4 md:px-8"
+                    />
+                  </div>
+                  <RegionalSystemSection wallpapers={wallpapers} />
+                </section>
+
+                <section>
+                  <div className="px-4 md:px-8">
+                    <Heading
+                      heading="Nations"
+                      color="text-(--text)"
+                      padding="px-4 md:px-8"
+                    />
+                  </div>
+                  <Regions mode={mode} />
+                </section>
+
+                <section>
+                  <div className="px-4 md:px-8">
+                    <Heading
+                      heading="Featured"
+                      color="text-(--text)"
+                      padding="px-4 md:px-8"
+                    />
                   </div>
                   <Masonry images={wallpapers} setWallpapers={setWallpapers} />
                 </section>
@@ -95,7 +122,14 @@ function App() {
             }
           />
           <Route path="/all" element={<All wallpapers={wallpapers} />} />
-          <Route path="/scenery" element={<Scenery wallpapers={wallpapers} />} />
+          <Route
+            path="/scenery"
+            element={<Scenery wallpapers={wallpapers} />}
+          />
+          <Route
+            path="/trending"
+            element={<Trending wallpapers={wallpapers} />}
+          />
           <Route path="/liked" element={<Liked />} />
           <Route path="/downloads" element={<Downloads />} />
           <Route path="/history" element={<History />} />
@@ -103,14 +137,17 @@ function App() {
             path="/search"
             element={<SearchResults wallpapers={wallpapers} />}
           />
-          <Route path="/region/:regionName" element={ <RegionWallpapers wallpapers={wallpapers} setWallpapers={setWallpapers} /> }
-          />
           <Route
-            path="/trending"
-            element={<h1 className="p-10">Trending Page</h1>}
+            path="/region/:regionName"
+            element={
+              <RegionWallpapers
+                wallpapers={wallpapers}
+                setWallpapers={setWallpapers}
+              />
+            }
           />
           <Route path="/4k" element={<FourK wallpapers={wallpapers} />} />
-          <Route path="/regions" element={<Regions mode={mode} />} />
+          <Route path="/regions" element={<Regions mode={mode} showHeading={true} headingText="All Regions" />} />
           <Route
             path="/version"
             element={<VersionWallpapers mode={mode} wallpapers={wallpapers} />}
@@ -118,6 +155,10 @@ function App() {
           <Route
             path="/regional-systems"
             element={<RegionalSystems mode={mode} wallpapers={wallpapers} />}
+          />
+          <Route
+            path="/other"
+            element={<Other wallpapers={wallpapers} />}
           />
           <Route path="/wallpaper/:id" element={<WallpaperDetail />} />
         </Routes>

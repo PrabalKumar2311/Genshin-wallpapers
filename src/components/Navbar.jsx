@@ -21,6 +21,7 @@ function Navbar({ wallpapers, mode }) {
     { label: "Regions", path: "/regions" },
     { label: "Version Wallpapers", path: "/version" },
     { label: "Regional Systems", path: "/regional-systems" },
+    { label: "Other", path: "/other" },
   ];
 
   useEffect(() => {
@@ -73,7 +74,7 @@ function Navbar({ wallpapers, mode }) {
 
   return (
     <div
-      className={`sticky top-0 z-50 bg-(--bg)/80 backdrop-blur-xl border-b ${
+      className={`sticky top-0 z-50 bg-(--bg)/80 transition-colors duration-550 backdrop-blur-xl border-b ${
         mode === "dark" ? "border-white/10" : "border-gray-300"
       }`}
     >
@@ -96,7 +97,7 @@ function Navbar({ wallpapers, mode }) {
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSearch()}
               placeholder="Search wallpapers..."
-              className="bg-transparent outline-none w-full text-sm"
+              className="bg-transparent outline-none w-full text-sm placeholder:text-(--text)/50"
             />
             {query && (
               <button onClick={() => setQuery("")}>
@@ -171,7 +172,7 @@ function Navbar({ wallpapers, mode }) {
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                   placeholder="Search wallpapers..."
-                  className="bg-transparent outline-none w-full text-base"
+                  className="bg-transparent outline-none w-full text-base placeholder:text-(--text)/50"
                   autoFocus
                 />
                 {query && (
@@ -226,14 +227,14 @@ function Navbar({ wallpapers, mode }) {
       </div>
 
       {/* DESKTOP NAVIGATION ROW */}
-      <div className="hidden md:flex gap-4 px-4 md:px-10 py-2 scrollbar-hide">
+      <div className="hidden md:flex gap-4 px-4 md:px-8 py-2 scrollbar-hide">
         {navItems.map((item) => {
           const active = location.pathname === item.path;
           return (
             <button
               key={item.path}
               onClick={() => navigate(item.path)}
-              className={`whitespace-nowrap text-sm px-3 py-1 rounded-full transition ${
+              className={`whitespace-nowrap text-sm px-3 py-1 rounded-2xl transition ${
                 active
                   ? "bg-yellow-400 text-black"
                   : "bg-(--text)/5 text-(--text) hover:bg-(--text)/10"

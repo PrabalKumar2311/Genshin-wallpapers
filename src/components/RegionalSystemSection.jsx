@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import SubHeading from "./SubHeading";
 import { useNavigate } from "react-router-dom";
 
 function RegionalSystemSection({ wallpapers }) {
@@ -14,10 +13,7 @@ function RegionalSystemSection({ wallpapers }) {
   }, [wallpapers]);
 
   return (
-    <div className="px-4 md:px-8 pt-10 text-white">
-      {/* 🔥 HEADING */}
-      <SubHeading heading="Regional Systems" color="text-(--text)" />
-
+    <div className="px-4 md:px-8 pb-10 text-white">
       {/* 🔥 GRID */}
       <div
         className="
@@ -37,9 +33,7 @@ function RegionalSystemSection({ wallpapers }) {
               key={i}
               className="h-60 md:h-60 xl:h-50 rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
             >
-              {/* shimmer */}
-              <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent animate-[shimmer_1.5s_infinite]" />
-            </div>
+          </div>
           ))}
 
         {/* 🔥 REAL DATA */}

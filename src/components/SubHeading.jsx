@@ -1,21 +1,14 @@
-function SubHeading({ heading, color = "text-black" }) {
+function SubHeading({
+  heading,
+  color = "text-black",
+  padding = "px-6",
+}) {
   return (
-    <div className="flex items-center w-full my-8">
-
-      {/* LEFT LINE */}
-      <div className="flex-1 h-px bg-(--text) opacity-40" />
-
-      {/* TEXT */}
-      <h1
-        className={`px-4 text-4xl text-center font-semibold tracking-wider ${color}`}
-      >
-        {heading}
-      </h1>
-
-      {/* RIGHT LINE */}
-      <div className="flex-1 h-px bg-(--text) opacity-40" />
-
-    </div>
+    <h1
+      className={`text-3xl sm:text-4xl lg:text-4xl xl:text-5xl font-bold transition-colors duration-550 ${padding} ${color}`}
+    >
+      {heading}
+    </h1>
   );
 }
 

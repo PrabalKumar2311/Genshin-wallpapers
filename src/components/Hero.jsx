@@ -2,7 +2,7 @@ import React from "react";
 
 function Hero() {
   return (
-    <div className="w-full px-4 md:px-8 mt-4 md:mt-8">
+    <div className="w-full px-4 md:px-8 mt-4 md:mt-8 pb-10">
       
       <div className="
         relative w-full h-[250px] md:h-[400px]

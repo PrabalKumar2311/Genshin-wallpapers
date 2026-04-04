@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import SubHeading from "../components/SubHeading";
+import SubHeading from "../components/Heading";
 import { ArrowDownToLine, Link, Check, Expand } from "lucide-react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import { isLiked, toggleLike } from "../utils/likes";
