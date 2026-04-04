@@ -1,9 +1,22 @@
+import { useState, useEffect } from "react";
 import SubHeading from "../components/SubHeading";
 // import { wallpapers } from "../data";
 import { useNavigate } from "react-router-dom";
 
 function VersionWallpapers({ wallpapers }) {
   const navigate = useNavigate();
+    const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (wallpapers && wallpapers.length > 0) {
+      // small delay = smoother UX
+      setTimeout(() => setLoading(false), 300);
+    }
+  }, [wallpapers]);
+
+  function getOptimizedUrl(url) {
+    return url.replace("/upload/", "/upload/w_800,q_auto,f_auto/");
+  }
 
   return (
     <div className="px-4 md:px-8 py-10">
@@ -30,15 +43,27 @@ function VersionWallpapers({ wallpapers }) {
         gap-5
       "
       >
-        {/* using false rn cause dont have Version wallpaers in db */}
-        {wallpapers
+        {/* 🧊 SKELETON */}
+        {loading &&
+          Array.from({ length: 9 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-60 md:h-60 xl:h-60 rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
+            ></div>
+          ))}
+
+        {/* 🔥 REAL DATA */}
+        {!loading && wallpapers
           .filter((w) => w.category === "version")
           .sort((a, b) => parseFloat(b.name) - parseFloat(a.name))
-          .map((item) => (
+          .map((item) => {
+    const optimizedUrl = getOptimizedUrl(item.imageUrl);
+
+    return (
             <div
               onClick={() => navigate(`/wallpaper/${item._id}`)}
               key={item._id}
-              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer"
+              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
             >
               {/* IMAGE */}
               <img
@@ -83,7 +108,7 @@ function VersionWallpapers({ wallpapers }) {
               {/* HOVER BORDER */}
               <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
             </div>
-          ))}
+          )})}
       </div>
     </div>
   );

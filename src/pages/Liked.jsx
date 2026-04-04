@@ -71,7 +71,7 @@ function Liked() {
             <div
               onClick={() => navigate(`/wallpaper/${item._id}`)}
               key={item._id}
-              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer"
+              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
             >
               <img
                 src={item.imageUrl}

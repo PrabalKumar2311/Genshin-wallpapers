@@ -22,7 +22,10 @@ function Regions({ mode, headingText }) {
         {regions.map((region, i) => (
           <div
             key={i}
-            onClick={() => navigate(`/region/${region.name.toLowerCase()}`)} // 🔥 IMPORTANT
+            onClick={() => {
+  console.log(region.name);
+  navigate(`/region/${region.name.toLowerCase()}`);
+}}// 🔥 IMPORTANT
             className="group relative rounded-2xl overflow-hidden cursor-pointer 
                        shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
           >
@@ -35,7 +38,7 @@ function Regions({ mode, headingText }) {
 
             {/* 🌑 CINEMATIC OVERLAY */}
             <div
-              className={`absolute inset-0 ${mode === "dark" ? "bg-linear-to-t from-black/70 via-black/40 to-transparent" : ""} transition-colors duration-550`}
+              // className={`absolute inset-0 ${mode === "dark" ? "bg-linear-to-t from-black/70 via-black/40 to-transparent" : ""} transition-colors duration-550`}
             />
 
             {/* ✨ GLOW BORDER */}
@@ -58,7 +61,10 @@ function Regions({ mode, headingText }) {
               />
 
               {/* 🏷️ NAME */}
-              <h2 className="text-white text-lg sm:text-xl md:text-2xl tracking-[0.25em] font-bold uppercase">
+              <h2 
+              style={{ textShadow: "0 4px 20px rgba(0,0,0,0.6)" }}
+              className="text-white text-lg sm:text-xl md:text-2xl tracking-[0.25em] font-bold uppercase"
+              >
                 {region.name}
               </h2>
 

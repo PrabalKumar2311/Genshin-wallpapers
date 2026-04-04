@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { X, Search, Menu } from "lucide-react";
 import { FaFilter } from "react-icons/fa";
@@ -12,17 +12,21 @@ function Navbar({ wallpapers, mode }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const navItems = [
-    { label: "All", path: "/all" },
-    { label: "Trending", path: "/trending" },
-    { label: "4K", path: "/4k" },
-    { label: "Scenery", path: "/scenery" },
-    { label: "Characters", path: "/characters" },
-    { label: "Regions", path: "/regions" },
-    { label: "Version Wallpapers", path: "/version" },
-    { label: "Regional Systems", path: "/regional-systems" },
-    { label: "Other", path: "/other" },
-  ];
+  const navItems = useMemo(() => [
+  { label: "All", path: "/all" },
+  { label: "Trending", path: "/trending" },
+  { label: "4K", path: "/4k" },
+  { label: "Nations", path: "/regions" },
+  { label: "Regional Systems", path: "/regional-systems" },
+  { label: "Scenery", path: "/scenery" },
+  { label: "Hangout Memories", path: "/hangout" },
+  { label: "Version Wallpapers", path: "/version" },
+  { label: "Characters", path: "/characters" },
+
+  { label: "Other", path: "/other" },
+], []);
+
+  
 
   useEffect(() => {
     const handleResize = () => {
@@ -40,9 +44,13 @@ function Navbar({ wallpapers, mode }) {
     return () => clearTimeout(timer);
   }, [query]);
 
-  const suggestions = wallpapers
+  const suggestions = useMemo(() => {
+  if (!debouncedQuery) return [];
+
+  const q = debouncedQuery.toLowerCase();
+
+  return wallpapers
     ?.filter((w) => {
-      const q = debouncedQuery.toLowerCase();
       return (
         w.name?.toLowerCase().includes(q) ||
         w.category?.toLowerCase().includes(q) ||
@@ -52,20 +60,21 @@ function Navbar({ wallpapers, mode }) {
       );
     })
     .slice(0, 6);
+}, [debouncedQuery, wallpapers]);
 
-  function handleSearch() {
-    if (!query.trim()) return;
-    navigate(`/search?q=${query}`);
-    setQuery("");
-    setIsMenuOpen(false);
-    setSearchExpanded(false);
-  }
+  const handleSearch = useCallback(() => {
+  if (!query.trim()) return;
+  navigate(`/search?q=${query}`);
+  setQuery("");
+  setIsMenuOpen(false);
+  setSearchExpanded(false);
+}, [query, navigate]);
 
-  function handleNavClick(path) {
-    navigate(path);
-    setIsMenuOpen(false);
-    setSearchExpanded(false);
-  }
+  const handleNavClick = useCallback((path) => {
+  navigate(path);
+  setIsMenuOpen(false);
+  setSearchExpanded(false);
+}, [navigate]);
 
   function closeMobileSearch() {
     setQuery("");
@@ -74,12 +83,12 @@ function Navbar({ wallpapers, mode }) {
 
   return (
     <div
-      className={`sticky top-0 z-50 bg-(--bg)/80 transition-colors duration-550 backdrop-blur-xl border-b ${
+      className={`sticky top-0 z-50 bg-(--bg)/60 transition-colors duration-550 backdrop-blur-xl border-b ${
         mode === "dark" ? "border-white/10" : "border-gray-300"
       }`}
     >
       {/* TOP BAR */}
-      <div className="flex items-center px-4 md:px-10 py-2 gap-2 md:gap-4">
+      <div className="flex items-center px-4 md:px-8 py-2 gap-2 md:gap-4">
         {/* LOGO */}
         <h1
           onClick={() => handleNavClick("/")}
@@ -276,4 +285,4 @@ function Navbar({ wallpapers, mode }) {
   );
 }
 
-export default Navbar;
+export default React.memo(Navbar);

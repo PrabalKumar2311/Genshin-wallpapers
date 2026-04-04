@@ -19,6 +19,10 @@ function Masonry({ images, setWallpapers }) {
     navigate(`/wallpaper/${image._id}`);
   }
 
+  function getOptimizedUrl(url) {
+    return url.replace("/upload/", "/upload/w_800,q_auto,f_auto/");
+  }
+
   return (
     <div className="px-4 md:px-8">
       {/* 🔥 MASONRY */}
@@ -34,15 +38,18 @@ function Masonry({ images, setWallpapers }) {
 
         {/* 🔥 REAL DATA */}
         {!loading &&
-          images.map((image, index) => (
+          images.map((image) => {
+              const optimizedUrl = getOptimizedUrl(image.imageUrl);
+
+              return (
             <div
               key={image._id}
               onClick={() => openImage(image)}
-              className="mb-4 break-inside-avoid relative rounded-2xl overflow-hidden group cursor-pointer"
+              className="mb-4 break-inside-avoid relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
             >
               {/* IMAGE */}
               <img
-                src={image.imageUrl}
+                src={optimizedUrl}
                 alt={image.name}
                 className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
                 loading="lazy"
@@ -87,7 +94,7 @@ function Masonry({ images, setWallpapers }) {
               {/* BORDER */}
               <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
             </div>
-          ))}
+          )})}
       </div>
     </div>
   );

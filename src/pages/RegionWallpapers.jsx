@@ -11,7 +11,7 @@ function RegionWallpapers({ wallpapers, setWallpapers }) {
   );
 
   return (
-    <div className="px-4 md:px-8">
+    <div className=" py-10">
       <SubHeading
         heading={regionName.charAt(0).toUpperCase() + regionName.slice(1)}
         color="text-(--text)"

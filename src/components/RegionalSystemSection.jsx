@@ -53,7 +53,7 @@ function RegionalSystemSection({ wallpapers }) {
                       ? navigate("/regional-systems")
                       : navigate(`/wallpaper/${item._id}`)
                   }
-                  className="h-60 md:h-60 xl:h-50 relative rounded-2xl overflow-hidden group cursor-pointer"
+                  className="h-60 md:h-60 xl:h-50 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
                 >
                   {/* IMAGE */}
                   <img

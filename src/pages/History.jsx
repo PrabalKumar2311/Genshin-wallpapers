@@ -70,7 +70,7 @@ function ViewHistory() {
             <div
               onClick={() => navigate(`/wallpaper/${entry._id}`)}
               key={entry.id}
-              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer"
+              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
             >
               <img
                 src={entry.imageUrl}

@@ -18,7 +18,6 @@ function SearchResults({ wallpapers }) {
 
   return (
     <div className="px-4 md:px-8 py-10">
-
       {/* 🔥 HEADING */}
       <h1 className="text-2xl font-bold mb-6">
         Showing results for {query}
@@ -32,12 +31,11 @@ function SearchResults({ wallpapers }) {
         <p className="text-white/50">No results found</p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-
           {results.map((item) => (
             <div
               key={item._id}
               onClick={() => navigate(`/wallpaper/${item._id}`)}
-              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer"
+              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
             >
               <img
                 src={item.imageUrl}
@@ -48,11 +46,29 @@ function SearchResults({ wallpapers }) {
               <div className="absolute inset-0 bg-linear-to-t from-black/80 opacity-0 group-hover:opacity-100 transition" />
 
               <div className="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition">
-                <h3>{item.name}</h3>
+                <h3
+                  className="
+    text-lg font-semibold text-white
+    opacity-0 group-hover:opacity-100
+    translate-y-2 group-hover:translate-y-0
+    transition duration-300
+  "
+                >
+                  {item.name}
+                </h3>
+                <p
+                  className="
+    text-xs text-white/70
+    opacity-0 group-hover:opacity-100
+    translate-y-3 group-hover:translate-y-0
+    transition duration-300
+  "
+                >
+                  {item.file.resolution} px
+                </p>
               </div>
             </div>
           ))}
-
         </div>
       )}
     </div>

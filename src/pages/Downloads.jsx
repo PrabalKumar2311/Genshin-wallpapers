@@ -39,13 +39,14 @@ function Downloads() {
 
   return (
     <div className="px-4 md:px-8 py-10">
-      {/* Header with clear button */}
-
-      <SubHeading
-        heading="Download History"
-        color="text-(--text)"
-        padding="px-0"
-      />
+      <div className="flex items-center justify-between mb-6">
+        
+        <SubHeading
+          heading="Download History"
+          color="text-(--text)"
+          padding="px-0"
+        />
+      </div>
 
       <div className="flex mb-6 justify-end">
         {downloads.length > 0 && (
@@ -71,7 +72,7 @@ function Downloads() {
             <div
               onClick={() => navigate(`/wallpaper/${entry._id}`)}
               key={entry.id}
-              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer"
+              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
             >
               <img
                 src={entry.imageUrl}

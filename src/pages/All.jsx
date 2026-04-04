@@ -21,7 +21,7 @@ function All({ wallpapers }) {
 
   // 🔥 Cloudinary optimizer
   function getOptimizedUrl(url) {
-    return url.replace("/upload/", "/upload/w_500,q_auto,f_auto/");
+    return url.replace("/upload/", "/upload/w_800,q_auto,f_auto/");
   }
 
   return (
@@ -37,10 +37,9 @@ function All({ wallpapers }) {
 
       {/* 🔥 GRID */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-        
         {/* 🧊 SKELETON */}
         {loading &&
-          Array.from({ length: 6 }).map((_, i) => (
+          Array.from({ length: 9 }).map((_, i) => (
             <div
               key={i}
               className="h-62.5 bg-white/10 animate-pulse rounded-2xl"
@@ -56,7 +55,7 @@ function All({ wallpapers }) {
               <div
                 key={item._id}
                 onClick={() => navigate(`/wallpaper/${item._id}`)}
-                className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer"
+                className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
               >
                 {/* 🧠 IMAGE */}
                 <img

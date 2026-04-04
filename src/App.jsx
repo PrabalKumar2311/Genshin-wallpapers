@@ -25,6 +25,8 @@ import RegionWallpapers from "./pages/RegionWallpapers";
 import All from "./pages/All";
 import Scenery from "./pages/Scenery";
 import Trending from "./pages/Trending";
+import Hangout from "./pages/Hangout";
+import Characters from "./pages/Characters";
 import Other from "./pages/Other";
 
 function App() {
@@ -72,7 +74,7 @@ function App() {
             element={
               <>
                 <section>
-                  {/* <Hero /> */}
+                  <Hero />
                 </section>
                 
                 <section>
@@ -155,6 +157,14 @@ function App() {
           <Route
             path="/regional-systems"
             element={<RegionalSystems mode={mode} wallpapers={wallpapers} />}
+          />
+          <Route
+            path="/characters"
+            element={<Characters wallpapers={wallpapers} />}
+          />
+          <Route
+            path="/hangout"
+            element={<Hangout wallpapers={wallpapers} />}
           />
           <Route
             path="/other"
