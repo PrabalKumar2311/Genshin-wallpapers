@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import SubHeading from "./SubHeading";
 
-function Masonry({ images, setWallpapers }) {
+function Masonry({ images }) {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
 

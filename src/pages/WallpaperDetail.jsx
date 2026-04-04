@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import SubHeading from "../components/Heading";
 import { ArrowDownToLine, Link, Check, Expand } from "lucide-react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
@@ -7,12 +7,34 @@ import { isLiked, toggleLike } from "../utils/likes";
 import { addDownload } from "../utils/downloads";
 import { addView } from "../utils/history";
 
-function WallpaperDetail() {
+import Masonry from "../components/Masonry";
+
+function WallpaperDetail({wallpapers}) {
   const { id } = useParams();
 
   const [wallpaper, setWallpaper] = useState(null);
   const [copied, setCopied] = useState(false);
   const [liked, setLiked] = useState(false);
+
+  const relatedWallpapers = useMemo(() => {
+  if (!wallpaper || !wallpapers) return [];
+
+  const currentTags = wallpaper.tags || [];
+
+  return wallpapers
+    .map((w) => {
+      if (w._id === wallpaper._id) return null;
+
+      const matchCount = (w.tags || []).filter(tag =>
+        currentTags.includes(tag)
+      ).length;
+
+      return { ...w, matchCount };
+    })
+    .filter(w => w && w.matchCount > 0)
+    .sort((a, b) => b.matchCount - a.matchCount)
+    .slice(0, 12);
+}, [wallpaper, wallpapers]);
 
   const [viewport, setViewport] = useState({
     width: window.innerWidth,
@@ -330,6 +352,14 @@ function resizeAndDownload(url, width, height) {
 </div>
 
       <SubHeading heading="Related Wallpapers" color="text-(--text)" />
+
+      {relatedWallpapers.length > 0 ? (
+  <Masonry images={relatedWallpapers} />
+) : (
+  <p className="text-center text-(--text)/50 mt-4">
+    No related wallpapers found
+  </p>
+)}
     </div>
   );
 }

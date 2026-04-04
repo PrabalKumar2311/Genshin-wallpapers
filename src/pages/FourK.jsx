@@ -68,7 +68,7 @@ function FourK({ wallpapers }) {
                 >
                   {/* IMAGE */}
                   <img
-                    src={item.imageUrl}
+                    src={optimizedUrl}
                     alt={item.name}
                     className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
                   />
