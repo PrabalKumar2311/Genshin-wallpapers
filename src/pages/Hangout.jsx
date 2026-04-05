@@ -5,6 +5,10 @@ import { useNavigate } from "react-router-dom";
 function Scenery({ wallpapers }) {
   const navigate = useNavigate();
 
+  function getOptimizedUrl(url) {
+    return url.replace("/upload/", "/upload/w_800,q_auto,f_auto/");
+  }
+
   return (
     <div className="px-4 md:px-8 py-10">
       {/* 🔥 HEADING */}
@@ -34,7 +38,10 @@ function Scenery({ wallpapers }) {
         {wallpapers
           .filter((w) => w.category === "hangout")
           .sort((a, b) => parseFloat(b.name) - parseFloat(a.name))
-          .map((item) => (
+          .map((item) => {
+    const optimizedUrl = getOptimizedUrl(item.imageUrl);
+
+    return (
             <div
               onClick={() => navigate(`/wallpaper/${item._id}`)}
               key={item._id}
@@ -42,7 +49,7 @@ function Scenery({ wallpapers }) {
             >
               {/* IMAGE */}
               <img
-                src={item.imageUrl}
+                src={optimizedUrl}
                 alt={item.name}
                 className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
               />
@@ -83,7 +90,7 @@ function Scenery({ wallpapers }) {
               {/* HOVER BORDER */}
               <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
             </div>
-          ))}
+          )})}
       </div>
     </div>
   );

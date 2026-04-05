@@ -46,7 +46,7 @@ function App() {
  
   useEffect(() => {
     async function fetchWallpapers() {
-      const res = await fetch("https://genshin-wallpaper-backend.onrender.com/wallpapers");
+      const res = await fetch("http://localhost:3000/wallpapers");
       const data = await res.json();
       setWallpapers(data);
     }
