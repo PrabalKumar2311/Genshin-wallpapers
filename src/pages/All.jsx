@@ -24,6 +24,10 @@ function All({ wallpapers }) {
     return url.replace("/upload/", "/upload/w_800,q_auto,f_auto/");
   }
 
+  useEffect(() => {
+    console.log(`${wallpapers.length} wallpapers found`);
+  }, []);
+
   return (
     <div className="px-4 md:px-8 py-10">
       {/* 🔥 HEADING */}

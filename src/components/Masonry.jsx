@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import SubHeading from "./SubHeading";
 
-function Masonry({ images }) {
+function Masonry({ images, withPadding = true }) {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
 
@@ -24,7 +24,7 @@ function Masonry({ images }) {
   }
 
   return (
-    <div className="px-4 md:px-8">
+    <div className={withPadding ? "px-4 md:px-8" : ""}>
       {/* 🔥 MASONRY */}
       <div className="columns-1 sm:columns-2 md:columns-2 lg:columns-3 gap-4 mt-4">
         {/* 🧊 SKELETON */}
@@ -87,7 +87,7 @@ function Masonry({ images }) {
                     transition duration-300
                   "
                 >
-                  {image.file?.resolution} px
+                  {image.file?.resolution || "Unknown"} px
                 </p>
               </div>
 

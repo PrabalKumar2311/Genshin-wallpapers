@@ -62,7 +62,7 @@ function App() {
         setSidebarOpen={setSidebarOpen}
       />
 
-      <div className="flex-1">
+      <div className="flex-1 pb-14 md:pb-0">
         <Navbar
           wallpapers={wallpapers}
           mode={mode}
