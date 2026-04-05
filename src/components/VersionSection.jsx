@@ -12,6 +12,10 @@ function VersionSection({ wallpapers }) {
     }
   }, [wallpapers]);
 
+  function getOptimizedUrl(url) {
+    return url.replace("/upload/", "/upload/w_800,q_auto,f_auto/");
+  }
+
   return (
     <div className="px-4 md:px-8 pb-10 text-white">
       {/* 🔥 GRID */}
@@ -32,8 +36,7 @@ function VersionSection({ wallpapers }) {
             <div
               key={i}
               className="h-60 md:h-60 xl:h-50 rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
-            >
-            </div>
+            ></div>
           ))}
 
         {/* 🔥 REAL DATA */}
@@ -44,6 +47,7 @@ function VersionSection({ wallpapers }) {
             .slice(0, 4)
             .map((item, index) => {
               const isLast = index === 3;
+              const optimizedUrl = getOptimizedUrl(item.imageUrl);
 
               return (
                 <div
@@ -57,7 +61,7 @@ function VersionSection({ wallpapers }) {
                 >
                   {/* IMAGE */}
                   <img
-                    src={item.imageUrl}
+                    src={optimizedUrl}
                     alt={item.name}
                     className={`
                       w-full h-full object-cover transition duration-500

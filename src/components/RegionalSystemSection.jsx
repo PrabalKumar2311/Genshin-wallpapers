@@ -12,6 +12,10 @@ function RegionalSystemSection({ wallpapers }) {
     }
   }, [wallpapers]);
 
+  function getOptimizedUrl(url) {
+    return url.replace("/upload/", "/upload/w_800,q_auto,f_auto/");
+  }
+
   return (
     <div className="px-4 md:px-8 pb-10 text-white">
       {/* 🔥 GRID */}
@@ -44,6 +48,7 @@ function RegionalSystemSection({ wallpapers }) {
             .slice(0, 4)
             .map((item, index) => {
               const isLast = index === 3;
+              const optimizedUrl = getOptimizedUrl(item.imageUrl);
 
               return (
                 <div
@@ -57,7 +62,7 @@ function RegionalSystemSection({ wallpapers }) {
                 >
                   {/* IMAGE */}
                   <img
-                    src={item.imageUrl}
+                    src={optimizedUrl}
                     alt={item.name}
                     className={`
                       w-full h-full object-cover transition duration-500

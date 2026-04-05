@@ -68,7 +68,7 @@ function WallpaperDetail({ wallpapers }) {
   useEffect(() => {
     async function fetchWallpaper() {
       try {
-        const res = await fetch(`http://localhost:3000/wallpapers/${id}`);
+        const res = await fetch(`https://genshin-wallpaper-backend.onrender.com/wallpapers/${id}`);
         const data = await res.json();
         setWallpaper(data);
         // 📌 Add to view history
@@ -176,7 +176,7 @@ function WallpaperDetail({ wallpapers }) {
             <img
               src={wallpaper.imageUrl}
               alt={wallpaper.name}
-              className="max-w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl transition duration-300 group-hover:scale-[1.01] shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
+              className="max-w-full max-h-[80vh] object-contain rounded-2xl transition duration-300 group-hover:scale-[1.01] shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
             />
           </div>
         </div>

@@ -62,9 +62,9 @@ function Liked() {
       ">
 
         {likedWallpapers.length === 0 ? (
-          <div className="col-span-full flex flex-row items-center justify-center gap-5 text-white/40 py-20">
+          <div className="col-span-full flex flex-row items-center justify-center gap-5 text-(--text)/50 py-20">
             <HeartOff size={30} className="opacity-70" />
-            <p>No liked wallpapers yet</p>
+            <p className="text-(--text)/50">No liked wallpapers yet</p>
           </div>
         ) : (
           likedWallpapers.map((item) => (

@@ -63,9 +63,9 @@ function Downloads() {
       {/* Grid of downloads */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
         {downloads.length === 0 ? (
-          <div className="col-span-full flex flex-row items-center justify-center gap-5 text-white/40 py-20">
+          <div className="col-span-full flex flex-row items-center justify-center gap-5 text-(--text)/50 py-20">
             <Download size={30} className="opacity-70" />
-            <p>No downloads yet</p>
+            <p className="text-(--text)/50">No downloads yet</p>
           </div>
         ) : (
           downloads.map((entry) => (

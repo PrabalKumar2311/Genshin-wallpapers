@@ -16,10 +16,14 @@ function SearchResults({ wallpapers }) {
     );
   });
 
+    function getOptimizedUrl(url) {
+    return url.replace("/upload/", "/upload/w_800,q_auto,f_auto/");
+  }
+
   return (
-    <div className="px-4 md:px-8 py-10">
+    <div className="px-4 md:px-8 py-5">
       {/* 🔥 HEADING */}
-      <h1 className="text-2xl font-bold mb-6">
+      <h1 className="text-xl md:text-2xl font-bold mb-6">
         Showing results for {query}
         <span className="text-(--text)/50 pl-2">
           ({results.length} {results.length === 1 ? "result" : "results"})
@@ -28,20 +32,23 @@ function SearchResults({ wallpapers }) {
 
       {/* GRID */}
       {results.length === 0 ? (
-        <p className="text-white/50">No results found</p>
+        <p className="text-(--text)/50">No results found</p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-          {results.map((item) => (
-            <div
-              key={item._id}
-              onClick={() => navigate(`/wallpaper/${item._id}`)}
-              className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
-            >
-              <img
-                src={item.imageUrl}
-                alt={item.name}
-                className="w-full h-full object-cover group-hover:scale-110 transition"
-              />
+          {results.map((item) => {
+  const optimizedUrl = getOptimizedUrl(item.imageUrl);
+
+  return (
+    <div
+      key={item._id}
+      onClick={() => navigate(`/wallpaper/${item._id}`)}
+      className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
+    >
+      <img
+        src={optimizedUrl}
+        alt={item.name}
+        className="w-full h-full object-cover group-hover:scale-110 transition"
+      />
 
               <div className="absolute inset-0 bg-linear-to-t from-black/80 opacity-0 group-hover:opacity-100 transition" />
 
@@ -68,7 +75,7 @@ function SearchResults({ wallpapers }) {
                 </p>
               </div>
             </div>
-          ))}
+          )})}
         </div>
       )}
     </div>
