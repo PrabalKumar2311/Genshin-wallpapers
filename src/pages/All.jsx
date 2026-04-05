@@ -94,6 +94,7 @@ function All({ wallpapers }) {
             );
           })}
       </div>
+      <p className="py-4 text-(--text)/50 text-center">{`Showing ${wallpapers.length} ${wallpapers.length === 1 ? "wallpaper" : "wallpapers"}`}</p>
     </div>
   );
 }

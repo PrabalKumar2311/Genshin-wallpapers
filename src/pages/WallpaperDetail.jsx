@@ -69,6 +69,7 @@ function WallpaperDetail({ wallpapers }) {
     async function fetchWallpaper() {
       try {
         const res = await fetch(`https://genshin-wallpaper-backend.onrender.com/wallpapers/${id}`);
+        // https://genshin-wallpaper-backend.onrender.com
         const data = await res.json();
         setWallpaper(data);
         // 📌 Add to view history

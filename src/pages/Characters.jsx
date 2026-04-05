@@ -45,7 +45,8 @@ function Characters({ wallpapers }) {
     "aino",
     "mualani",
     "varka",
-    "Neuvillette"
+    "Neuvillette",
+    "Columbina"
   ];
 
   // ⚡ FAST LOOKUP
@@ -57,15 +58,15 @@ function Characters({ wallpapers }) {
       ?.filter((w) => {
         const name = w.name?.toLowerCase() || "";
 
-        const nameMatch = characters.some((char) =>
-          name.includes(char)
-        );
+        const nameMatch = characters.some((char) => name.includes(char));
 
         const tagMatch = w.tags?.some((tag) =>
-          characterSet.has(tag.toLowerCase())
+          characterSet.has(tag.toLowerCase()),
         );
 
-        return nameMatch || tagMatch;
+        const categoryMatch = w.category?.toLowerCase() === "character";
+
+        return nameMatch || tagMatch || categoryMatch;
       })
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [wallpapers]);
@@ -74,16 +75,11 @@ function Characters({ wallpapers }) {
     <div className="px-4 md:px-8 py-10">
       {/* 🔥 HEADING */}
       <div className="flex items-center justify-between mb-6">
-        <SubHeading
-          heading="Characters"
-          color="text-(--text)"
-          padding="px-0"
-        />
+        <SubHeading heading="Characters" color="text-(--text)" padding="px-0" />
       </div>
 
       {/* 🔥 GRID */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-        
         {/* 🧊 SKELETON */}
         {loading &&
           Array.from({ length: 9 }).map((_, i) => (

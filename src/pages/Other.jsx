@@ -52,7 +52,7 @@ function Other({ wallpapers }) {
 
         {/* 🔥 REAL DATA */}
         {!loading &&
-          wallpapers.map((item) => {
+          wallpapers.filter((w) => w.category === "other").map((item) => {
     const optimizedUrl = getOptimizedUrl(item.imageUrl);
 
     return (
