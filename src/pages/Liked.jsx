@@ -1,11 +1,10 @@
 import SubHeading from "../components/SubHeading";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getLikedWallpapers } from "../utils/likes";
 import { HeartOff, Trash2 } from "lucide-react";
 
 function Liked() {
-  const navigate = useNavigate();
   const [likedWallpapers, setLikedWallpapers] = useState([]);
 
   // 🔥 INITIAL LOAD
@@ -68,8 +67,8 @@ function Liked() {
           </div>
         ) : (
           likedWallpapers.map((item) => (
-            <div
-              onClick={() => navigate(`/wallpaper/${item._id}`)}
+            <Link
+              to={`/wallpaper/${item._id}`}
               key={item._id}
               className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
             >
@@ -95,7 +94,7 @@ function Liked() {
 
               {/* BORDER */}
               <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
-            </div>
+            </Link>
           ))
         )}
 

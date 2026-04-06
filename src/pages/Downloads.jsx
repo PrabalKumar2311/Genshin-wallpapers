@@ -1,6 +1,6 @@
 // pages/Downloads.js
 import SubHeading from "../components/SubHeading";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
   getDownloads,
@@ -10,7 +10,6 @@ import {
 import { Trash2, Download } from "lucide-react";
 
 function Downloads() {
-  const navigate = useNavigate();
   const [downloads, setDownloads] = useState([]);
 
   // Load downloads on mount and when window gets focus
@@ -69,8 +68,8 @@ function Downloads() {
           </div>
         ) : (
           downloads.map((entry) => (
-            <div
-              onClick={() => navigate(`/wallpaper/${entry._id}`)}
+            <Link
+              to={`/wallpaper/${entry._id}`}
               key={entry.id}
               className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
             >
@@ -98,7 +97,7 @@ function Downloads() {
 
               {/* Border effect */}
               <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
-            </div>
+            </Link>
           ))
         )}
       </div>

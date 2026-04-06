@@ -1,9 +1,9 @@
+import { FaLinkedinIn } from "react-icons/fa";
 import { regions } from "../data";
 import SubHeading from "./SubHeading";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function Regions({ mode, headingText }) {
-  const navigate = useNavigate();
 
   return (
     <div className="pb-10 px-4 md:px-8">
@@ -19,12 +19,13 @@ function Regions({ mode, headingText }) {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 ">
         {regions.map((region, i) => (
-          <div
+          <Link
             key={i}
             onClick={() => {
               console.log(region.name);
-              navigate(`/region/${region.name.toLowerCase()}`);
-            }} // 🔥 IMPORTANT
+            }}
+              to={`/region/${region.name.toLowerCase()}`}
+              // navigate(`/region/${region.name.toLowerCase()}`);
             className="group relative rounded-2xl overflow-hidden cursor-pointer 
                        shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
           >
@@ -70,7 +71,7 @@ function Regions({ mode, headingText }) {
               {/* ✨ UNDERLINE ANIMATION */}
               <div className="mt-2 h-0.5 w-0 bg-yellow-400 group-hover:w-24 transition-all duration-300" />
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>

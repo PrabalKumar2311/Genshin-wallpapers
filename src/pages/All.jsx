@@ -1,9 +1,8 @@
 import SubHeading from "../components/SubHeading";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 
 function All({ wallpapers }) {
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [loaded, setLoaded] = useState({});
 
@@ -23,10 +22,6 @@ function All({ wallpapers }) {
   function getOptimizedUrl(url) {
     return url.replace("/upload/", "/upload/w_800,q_auto,f_auto/");
   }
-
-  useEffect(() => {
-    console.log(`${wallpapers.length} wallpapers found`);
-  }, []);
 
   return (
     <div className="px-4 md:px-8 py-10">
@@ -56,9 +51,9 @@ function All({ wallpapers }) {
             const optimizedUrl = getOptimizedUrl(item.imageUrl);
 
             return (
-              <div
+              <Link
                 key={item._id}
-                onClick={() => navigate(`/wallpaper/${item._id}`)}
+                to={`/wallpaper/${item._id}`}
                 className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
               >
                 {/* 🧠 IMAGE */}
@@ -90,7 +85,7 @@ function All({ wallpapers }) {
 
                 {/* ✨ BORDER */}
                 <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
-              </div>
+              </Link>
             );
           })}
       </div>

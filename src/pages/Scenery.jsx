@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
 import SubHeading from "../components/SubHeading";
 // import { wallpapers } from "../data";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function Scenery({ wallpapers }) {
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -59,8 +58,8 @@ function Scenery({ wallpapers }) {
               const optimizedUrl = getOptimizedUrl(item.imageUrl);
 
               return (
-                <div
-                  onClick={() => navigate(`/wallpaper/${item._id}`)}
+                <Link
+                  to={`/wallpaper/${item._id}`}
                   key={item._id}
                   className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
                 >
@@ -87,7 +86,7 @@ function Scenery({ wallpapers }) {
 
                   {/* HOVER BORDER */}
                   <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
-                </div>
+                </Link>
               );
             })}
       </div>

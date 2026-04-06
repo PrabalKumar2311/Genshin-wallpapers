@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
 import SubHeading from "../components/SubHeading";
 // import { wallpapers } from "../data";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function Other({ wallpapers }) {
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -22,11 +21,7 @@ function Other({ wallpapers }) {
     <div className="px-4 md:px-8 py-10">
       {/* 🔥 HEADING */}
       <div className="flex items-center justify-between mb-6">
-        <SubHeading
-          heading="Other"
-          color="text-(--text)"
-          padding="px-0"
-        />
+        <SubHeading heading="Other" color="text-(--text)" padding="px-0" />
       </div>
 
       {/* <button className="text-sm text-white/50">Sort here</button> */}
@@ -52,63 +47,67 @@ function Other({ wallpapers }) {
 
         {/* 🔥 REAL DATA */}
         {!loading &&
-          wallpapers.filter((w) => w.category === "other").map((item) => {
-    const optimizedUrl = getOptimizedUrl(item.imageUrl);
+          wallpapers
+            .filter((w) => w.category === "other")
+            .map((item) => {
+              const optimizedUrl = getOptimizedUrl(item.imageUrl);
 
-    return (
-          <div
-            onClick={() => navigate(`/wallpaper/${item._id}`)}
-            key={item._id}
-            className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
-          >
-            {/* IMAGE */}
-            <img
-              src={optimizedUrl}
-              alt={item.name}
-              className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
-            />
+              return (
+                <Link
+                  to={`/wallpaper/${item._id}`}
+                  key={item._id}
+                  className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
+                >
+                  {/* IMAGE */}
+                  <img
+                    src={optimizedUrl}
+                    alt={item.name}
+                    className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                  />
 
-            {/* GRADIENT */}
-            {/* 🌑 GRADIENT */}
-            <div
-              className="
-  absolute inset-0 
-  bg-linear-to-t 
-  from-black/80 via-black/40 to-transparent
-  opacity-0 group-hover:opacity-100
-  transition duration-300
-"
-            />
+                  {/* GRADIENT */}
+                  {/* 🌑 GRADIENT */}
+                  <div
+                    className="
+                              absolute inset-0 
+                              bg-linear-to-t 
+                              from-black/80 via-black/40 to-transparent
+                              opacity-0 group-hover:opacity-100
+                              transition duration-300
+                            "
+                  />
 
-            {/* 🎯 CONTENT */}
-            <div className="absolute inset-0 flex flex-col justify-end p-4">
-              <h3
-                className="
-    text-lg font-semibold text-white
-    opacity-0 group-hover:opacity-100
-    translate-y-2 group-hover:translate-y-0
-    transition duration-300
-  "
-              >
-                {item.name}
-              </h3>
+                  {/* 🎯 CONTENT */}
+                  <div className="absolute inset-0 flex flex-col justify-end p-4">
+                    <h3
+                      className="
+                              text-lg font-semibold text-white
+                              opacity-0 group-hover:opacity-100
+                              translate-y-2 group-hover:translate-y-0
+                              transition duration-300
+                            "
+                    >
+                      {item.name}
+                    </h3>
 
-              <p
-                className="
-    text-xs text-white/70
-    opacity-0 group-hover:opacity-100
-    translate-y-3 group-hover:translate-y-0
-    transition duration-300
-  "
-              >
-                {item.file.resolution} px
-              </p>
-            </div>
+                    <p
+                      className="
+                                text-xs text-white/70
+                                opacity-0 group-hover:opacity-100
+                                translate-y-3 group-hover:translate-y-0
+                                transition duration-300
+                              "
+                    >
+                      {item.file.resolution} px
+                    </p>
+                  </div>
 
-            {/* HOVER BORDER */}
-            <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
-          </div>
-        )})}
+                  {/* HOVER BORDER */}
+                  <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
+
+                </Link>
+              );
+            })}
       </div>
     </div>
   );

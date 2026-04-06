@@ -1,8 +1,7 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 
 function SearchResults({ wallpapers }) {
   const { search } = useLocation();
-  const navigate = useNavigate();
 
   const query = new URLSearchParams(search).get("q")?.toLowerCase() || "";
 
@@ -39,15 +38,15 @@ function SearchResults({ wallpapers }) {
   const optimizedUrl = getOptimizedUrl(item.imageUrl);
 
   return (
-    <div
+    <Link
       key={item._id}
-      onClick={() => navigate(`/wallpaper/${item._id}`)}
+      to={`/wallpaper/${item._id}`}
       className="h-62.5 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
     >
       <img
         src={optimizedUrl}
         alt={item.name}
-        className="w-full h-full object-cover group-hover:scale-110 transition"
+        className="w-full h-full object-cover group-hover:scale-110 duration-500 transition"
       />
 
               <div className="absolute inset-0 bg-linear-to-t from-black/80 opacity-0 group-hover:opacity-100 transition" />
@@ -74,7 +73,8 @@ function SearchResults({ wallpapers }) {
                   {item.file.resolution} px
                 </p>
               </div>
-            </div>
+              <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/20 transition" />
+            </Link>
           )})}
         </div>
       )}
