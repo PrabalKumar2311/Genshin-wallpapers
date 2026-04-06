@@ -64,7 +64,7 @@ function WallpaperDetail({ wallpapers }) {
     setLiked(updated.some((item) => item._id === String(wallpaper._id)));
   }
 
-  const API = import.meta.env.VITE_API_URL;
+  const API = import.meta.env.VITE_BACKEND_URL;
 
   // 🔥 FETCH
   useEffect(() => {
