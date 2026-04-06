@@ -54,7 +54,7 @@ function App() {
   const [wallpapers, setWallpapers] = useState([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const API = import.meta.env.VITE_API_URL;
+  const API = import.meta.env.VITE_BACKEND_URL;
 
   useEffect(() => {
     async function fetchWallpapers() {
