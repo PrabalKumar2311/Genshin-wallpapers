@@ -46,7 +46,7 @@ function All({ wallpapers }) {
           Array.from({ length: 9 }).map((_, i) => (
             <div
               key={i}
-              className="h-62.5 bg-white/10 animate-pulse rounded-2xl"
+              className="h-62.5 bg-(--text)/20 animate-pulse rounded-2xl"
             />
           ))}
 

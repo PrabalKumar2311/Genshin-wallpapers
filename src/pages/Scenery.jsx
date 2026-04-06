@@ -47,7 +47,7 @@ function Scenery({ wallpapers }) {
           Array.from({ length: 9 }).map((_, i) => (
             <div
               key={i}
-              className="h-60 md:h-60 xl:h-60 rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
+              className="h-60 md:h-60 xl:h-60 rounded-2xl bg-(--text)/20 animate-pulse relative overflow-hidden"
             ></div>
           ))}
 

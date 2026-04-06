@@ -68,8 +68,11 @@ function WallpaperDetail({ wallpapers }) {
   useEffect(() => {
     async function fetchWallpaper() {
       try {
-        const res = await fetch(`https://genshin-wallpaper-backend.onrender.com/wallpapers/${id}`);
+        const res = await fetch(
+          `https://genshin-wallpaper-backend.onrender.com/wallpapers/${id}`,
+        );
         // https://genshin-wallpaper-backend.onrender.com
+        // http://localhost:3000
         const data = await res.json();
         setWallpaper(data);
         // 📌 Add to view history
@@ -277,7 +280,7 @@ function WallpaperDetail({ wallpapers }) {
                 ) : (
                   <FaRegHeart />
                 )}
-                {liked ? "Saved" : "Add to Favourites"}
+                {liked ? "Added to Favourites" : "Add to Favourites"}
               </span>
             </button>
 
@@ -329,14 +332,29 @@ function WallpaperDetail({ wallpapers }) {
             onClick={() => resizeAndDownload(wallpaper.imageUrl, 1920, 1080)}
             className="px-4 py-2 rounded-lg bg-(--text)/10 hover:bg-(--text)/20 text-sm transition"
           >
-            FHD (1920 x 1080)
+            FHD (1920 × 1080)
           </button>
 
           <button
             onClick={() => resizeAndDownload(wallpaper.imageUrl, 3840, 2160)}
             className="px-4 py-2 rounded-lg bg-(--text)/10 hover:bg-(--text)/20 text-sm transition"
           >
-            4K (3840 x 2160)
+            4K (3840 × 2160)
+          </button>
+
+          {/* 📱 MOBILE */}
+          <button
+            onClick={() => resizeAndDownload(wallpaper.imageUrl, 1080, 1920)}
+            className="px-4 py-2 rounded-lg bg-(--text)/10 hover:bg-(--text)/20 text-sm transition"
+          >
+            Mobile (1080 × 1920)
+          </button>
+
+          <button
+            onClick={() => resizeAndDownload(wallpaper.imageUrl, 1440, 3200)}
+            className="px-4 py-2 rounded-lg bg-(--text)/10 hover:bg-(--text)/20 text-sm transition"
+          >
+            Mobile (1440 × 3200)
           </button>
 
           <button

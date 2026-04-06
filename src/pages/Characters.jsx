@@ -85,7 +85,7 @@ function Characters({ wallpapers }) {
           Array.from({ length: 9 }).map((_, i) => (
             <div
               key={i}
-              className="h-60 rounded-2xl bg-white/10 animate-pulse"
+              className="h-60 rounded-2xl bg-(--text)/20 animate-pulse"
             ></div>
           ))}
 

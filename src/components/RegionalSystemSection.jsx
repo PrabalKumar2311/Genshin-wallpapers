@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -35,9 +36,8 @@ function RegionalSystemSection({ wallpapers }) {
           Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="h-60 md:h-60 xl:h-50 rounded-2xl bg-white/10 animate-pulse relative overflow-hidden"
-            >
-          </div>
+              className="h-60 md:h-60 xl:h-50 rounded-2xl bg-(--text)/20 animate-pulse relative overflow-hidden"
+            ></div>
           ))}
 
         {/* 🔥 REAL DATA */}
@@ -127,7 +127,10 @@ function RegionalSystemSection({ wallpapers }) {
                           hover:bg-white/20 transition
                         "
                       >
-                        Explore →
+                        <span className="flex items-center gap-1">
+                          Explore
+                          <ArrowRight size={16} />
+                        </span>
                       </button>
                     </div>
                   )}

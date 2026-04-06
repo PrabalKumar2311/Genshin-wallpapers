@@ -15,13 +15,13 @@ function Navbar({ wallpapers, mode }) {
   const navItems = useMemo(() => [
   { label: "All", path: "/all" },
   { label: "Trending", path: "/trending" },
-  { label: "4K", path: "/4k" },
-  { label: "Nations", path: "/regions" },
-  { label: "Regional Systems", path: "/regional-systems" },
-  { label: "Scenery", path: "/scenery" },
-  { label: "Hangout Memories", path: "/hangout" },
-  { label: "Version Wallpapers", path: "/version" },
   { label: "Characters", path: "/characters" },
+  { label: "Scenery", path: "/scenery" },
+  { label: "Nations", path: "/regions" },
+  { label: "Version Wallpapers", path: "/version" },
+  { label: "Regional Systems", path: "/regional-systems" },
+  { label: "4K", path: "/4k" },
+  { label: "Hangout Memories", path: "/hangout" },
 
   { label: "Other", path: "/other" },
 ], []);
