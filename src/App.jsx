@@ -54,9 +54,11 @@ function App() {
   const [wallpapers, setWallpapers] = useState([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  const API = import.meta.env.VITE_API_URL;
+
   useEffect(() => {
     async function fetchWallpapers() {
-      const res = await fetch("https://genshin-wallpaper-backend.onrender.com/wallpapers");
+      const res = await fetch(`${API}/wallpapers`);
       // https://genshin-wallpaper-backend.onrender.com
         // http://localhost:3000
       const data = await res.json();

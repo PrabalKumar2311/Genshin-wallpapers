@@ -64,12 +64,14 @@ function WallpaperDetail({ wallpapers }) {
     setLiked(updated.some((item) => item._id === String(wallpaper._id)));
   }
 
+  const API = import.meta.env.VITE_API_URL;
+
   // 🔥 FETCH
   useEffect(() => {
     async function fetchWallpaper() {
       try {
         const res = await fetch(
-          `https://genshin-wallpaper-backend.onrender.com/wallpapers/${id}`,
+          `${API}/wallpapers/${id}`,
         );
         // https://genshin-wallpaper-backend.onrender.com
         // http://localhost:3000
