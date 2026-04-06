@@ -99,7 +99,7 @@ function Navbar({ wallpapers, mode }) {
 
         {/* DESKTOP SEARCH BAR – left side, next to logo */}
         <div className="hidden md:block relative w-80">
-          <div className="flex items-center w-2xl bg-(--text)/5 border border-(--text)/10 rounded-full px-4 py-2 focus-within:border-yellow-400/40 transition">
+          <div className="flex items-center flex-1 bg-(--text)/5 border border-(--text)/10 rounded-full px-4 py-2 focus-within:border-yellow-400/40 transition">
             <Search size={16} className="text-(--text)/50 mr-2" />
             <input
               value={query}
@@ -236,18 +236,20 @@ function Navbar({ wallpapers, mode }) {
       </div>
 
       {/* DESKTOP NAVIGATION ROW */}
-      <div className="hidden md:flex gap-4 px-4 md:px-8 py-2 scrollbar-hide">
+      <div className="hidden md:flex flex-wrap gap-2 px-4 md:px-8 py-2">
         {navItems.map((item) => {
           const active = location.pathname === item.path;
           return (
             <button
               key={item.path}
               onClick={() => navigate(item.path)}
-              className={`whitespace-nowrap text-sm px-3 py-1 rounded-2xl transition ${
-                active
-                  ? "bg-yellow-400 text-black"
-                  : "bg-(--text)/5 text-(--text) hover:bg-(--text)/10"
-              }`}
+              className={`
+  text-sm px-3 py-1.5 rounded-xl transition
+  truncate
+  ${active
+    ? "bg-yellow-400 text-black"
+    : "bg-(--text)/5 text-(--text) hover:bg-(--text)/10"}
+`}
             >
               {item.label}
             </button>

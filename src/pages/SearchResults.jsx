@@ -34,7 +34,7 @@ function SearchResults({ wallpapers }) {
       {results.length === 0 ? (
         <p className="text-(--text)/50">No results found</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {results.map((item) => {
   const optimizedUrl = getOptimizedUrl(item.imageUrl);
 

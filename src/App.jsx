@@ -96,7 +96,7 @@ function App() {
                     <Hero />
                   </section>
 
-                  <section>
+                  <section id="versions">
                     <div className="px-4 md:px-8">
                       <Heading
                         heading="Version Wallpapers"

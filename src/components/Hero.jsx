@@ -1,6 +1,7 @@
-import React from "react";
+import { useNavigate } from "react-router-dom";
 
 function Hero() {
+  const navigate = useNavigate();
   return (
     <div className="w-full px-4 md:px-8 mt-4 md:mt-8 pb-10">
       <div
@@ -26,29 +27,31 @@ function Hero() {
 
         {/* ✨ CONTENT */}
         <div className="relative z-10 h-full flex flex-col justify-center px-6 md:px-12">
-          
           {/* 🔥 HEADING */}
           <h1 className="text-3xl md:text-5xl font-semibold text-white leading-tight max-w-2xl">
             Discover stunning{" "}
-            <span className="text-yellow-400">Genshin Impact</span>{" "}
-            wallpapers
+            <span className="text-yellow-400">Genshin Impact</span> wallpapers
           </h1>
 
           {/* 💬 SUBTEXT */}
           <p className="mt-3 text-sm md:text-base text-white/70 max-w-lg">
-            Handpicked high-quality frames from the world of Teyvat — 
-            optimized and ready for your screen.
+            Handpicked high-quality frames from the world of Teyvat — optimized
+            and ready for your screen.
           </p>
 
           {/* 🚀 CTA BUTTON */}
           <div className="mt-6 flex gap-3">
             <button
+              onClick={() => {
+                const el = document.getElementById("versions");
+                el?.scrollIntoView({ behavior: "smooth" });
+              }}
               className="
-              px-5 py-2.5 rounded-xl
-              bg-yellow-400 text-black text-sm font-medium
-              hover:bg-yellow-300 transition
-              shadow-lg shadow-yellow-400/20
-            "
+                px-5 py-2.5 rounded-xl
+                bg-yellow-400 text-black text-sm font-medium
+                hover:bg-yellow-300 transition
+                shadow-lg shadow-yellow-400/20
+              "
             >
               Explore Now
             </button>
@@ -60,6 +63,7 @@ function Hero() {
               backdrop-blur-md border border-white/10
               hover:bg-white/20 transition
             "
+              onClick={() => navigate(`/trending`)}
             >
               Trending
             </button>
