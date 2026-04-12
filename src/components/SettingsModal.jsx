@@ -31,13 +31,13 @@ function SettingsModal({
 
       {/* Overlay */}
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-(black)/50 backdrop-blur-sm"
         onClick={onClose}
       />
 
       {/* Modal */}
       <div
-        className="relative w-[90%] max-w-md bg-black/90 md:bg-(--bg) border border-white/10 rounded-2xl p-6 shadow-xl animate-scaleIn"
+        className="relative w-[90%] max-w-md bg-(--bg) md:bg-(--bg) border border-white/10 rounded-2xl p-6 shadow-xl animate-scaleIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close */}

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Optional: block useless stuff if needed later
+# Disallow: /admin/
+
+Sitemap: https://genshinwallpapers.netlify.app/sitemap.xml

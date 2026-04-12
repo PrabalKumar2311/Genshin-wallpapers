@@ -16,11 +16,11 @@ function Navbar({ wallpapers, mode }) {
     { label: "All", path: "/all" },
     { label: "Trending", path: "/trending" },
     { label: "Characters", path: "/characters" },
+    { label: "4K", path: "/4k" },
     { label: "Scenery", path: "/scenery" },
     { label: "Nations", path: "/regions" },
     { label: "Version Wallpapers", path: "/version" },
     { label: "Regional Systems", path: "/regional-systems" },
-    { label: "4K", path: "/4k" },
     { label: "Hangout Memories", path: "/hangout" },
     { label: "Other", path: "/other" },
   ], []);

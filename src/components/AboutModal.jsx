@@ -36,13 +36,13 @@ function AboutModal({ open, onClose, mode }) {
         {/* 📄 Content */}
         <div className="text-sm text-gray-400 space-y-3 leading-relaxed">
           <p>
-            A fan-made Genshin Impact wallpaper platform for discovering and
+            A fan made Genshin Impact wallpaper platform for discovering and
             downloading high-quality curated wallpapers.
           </p>
 
           <p>
-            All images belong to their respective artists and HoYoverse. This
-            project does not claim ownership of any content.
+            All images belong to their respective artists and HoYoverse. I
+            do not claim ownership of any content.
           </p>
 
           <p>
