@@ -7,10 +7,12 @@ import {
   Sun,
   Ellipsis,
   Settings,
+  Info,
 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import SettingsModal from "./SettingsModal";
+import AboutModal from "./AboutModal";
 
 function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
   const navigate = useNavigate();
@@ -18,6 +20,10 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
 
   const [openMenu, setOpenMenu] = useState(false);
   const [openSettings, setOpenSettings] = useState(false);
+  const [openAbout, setOpenAbout] = useState(false);
+  const desktopMenuRef = useRef(null);
+  const mobileMenuRef = useRef(null);
+
   const menuRef = useRef(null);
 
   const menu = [
@@ -27,17 +33,22 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
     { icon: History, label: "History", path: "/history" },
   ];
 
-  // 🔥 Close on outside click
+  // 🔥 Close menu on outside click
   useEffect(() => {
-    function handleClickOutside(e) {
-      if (menuRef.current && !menuRef.current.contains(e.target)) {
-        setOpenMenu(false);
-      }
+  function handleClickOutside(e) {
+    if (
+      desktopMenuRef.current &&
+      !desktopMenuRef.current.contains(e.target) &&
+      mobileMenuRef.current &&
+      !mobileMenuRef.current.contains(e.target)
+    ) {
+      setOpenMenu(false);
     }
+  }
 
-    // document.addEventListener("click", handleClickOutside);
-    // return () => document.removeEventListener("click", handleClickOutside);
-  }, []);
+  document.addEventListener("click", handleClickOutside);
+  return () => document.removeEventListener("click", handleClickOutside);
+}, []);
 
   return (
     <>
@@ -45,9 +56,10 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
       <div
         className={`hidden md:flex flex-col justify-between w-16 h-screen sticky top-0 bg-(--bg) border-r ${
           mode === "dark" ? "border-white/10" : "border-gray-300"
-        } py-4 z-40`}
+        } py-4 z-40`} ref={desktopMenuRef}
       >
         <div className="flex flex-col justify-between h-full">
+          
           {/* 🔝 Top */}
           <div className="flex flex-col items-center gap-6">
             <img
@@ -80,7 +92,8 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
 
           {/* 🔽 Bottom */}
           <div className="flex flex-col items-center gap-4">
-            {/* 🌙 Theme */}
+            
+            {/* 🌙 Theme Toggle */}
             <button
               onClick={() => setMode(mode === "light" ? "dark" : "light")}
               className="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-yellow-400"
@@ -88,7 +101,7 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
               {mode === "dark" ? <Moon /> : <Sun />}
             </button>
 
-            {/* ⋯ Ellipsis */}
+            {/* ⋯ Menu */}
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setOpenMenu((prev) => !prev)}
@@ -99,7 +112,8 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
 
               {openMenu && (
                 <div className="absolute bottom-1 left-14 w-44 bg-(--bg) border border-white/10 rounded-xl shadow-lg p-2 animate-fadeIn">
-                  {/* 🖥 Desktop → ONLY Settings */}
+                  
+                  {/* Settings */}
                   <button
                     onClick={() => {
                       setOpenMenu(false);
@@ -110,6 +124,18 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
                     <Settings className="w-5 h-5" />
                     Settings
                   </button>
+
+                  {/* About */}
+                  <button
+                    onClick={() => {
+                      setOpenMenu(false);
+                      setOpenAbout(true);
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-500 hover:text-yellow-400 hover:bg-white/5 rounded-lg"
+                  >
+                    <Info className="w-5 h-5" />
+                    About
+                  </button>
                 </div>
               )}
             </div>
@@ -117,8 +143,8 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
         </div>
       </div>
 
-      {/* 📱 Mobile Bottom Navbar */}
-      <div className="md:hidden fixed bottom-0 left-0 w-full bg-(--bg)/60 backdrop-blur-2xl border-t border-white/10 z-50">
+      {/* 📱 Mobile Navbar */}
+      <div className="md:hidden fixed bottom-0 left-0 w-full bg-(--bg)/60 backdrop-blur-2xl border-t border-white/10 z-50" ref={mobileMenuRef}>
         <div className="flex justify-around items-center py-2">
           {menu.map((item) => {
             const Icon = item.icon;
@@ -138,7 +164,7 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
             );
           })}
 
-          {/* ⋯ More */}
+          {/* More */}
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setOpenMenu((prev) => !prev)}
@@ -150,7 +176,8 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
 
             {openMenu && (
               <div className="absolute bottom-14 right-2 w-44 bg-(--bg) border border-white/10 rounded-xl shadow-lg p-2 animate-fadeIn">
-                {/* 📱 Mobile → Theme */}
+                
+                {/* Theme */}
                 <button
                   onClick={() => {
                     setMode(mode === "light" ? "dark" : "light");
@@ -162,7 +189,7 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
                   Toggle Theme
                 </button>
 
-                {/* 📱 Mobile → Settings */}
+                {/* Settings */}
                 <button
                   onClick={() => {
                     setOpenMenu(false);
@@ -170,8 +197,20 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
                   }}
                   className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-500 hover:text-yellow-400 hover:bg-white/5 rounded-lg"
                 >
-                  <Settings className="w-6 h-6" />
+                  <Settings className="w-5 h-5" />
                   Settings
+                </button>
+
+                {/* About */}
+                <button
+                  onClick={() => {
+                    setOpenMenu(false);
+                    setOpenAbout(true);
+                  }}
+                  className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-500 hover:text-yellow-400 hover:bg-white/5 rounded-lg"
+                >
+                  <Info className="w-5 h-5" />
+                  About
                 </button>
               </div>
             )}
@@ -179,6 +218,7 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
         </div>
       </div>
 
+      {/* 🔥 Modals */}
       <SettingsModal
         open={openSettings}
         onClose={() => setOpenSettings(false)}
@@ -186,6 +226,12 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
         setMode={setMode}
         curatedMode={curatedMode}
         setCuratedMode={setCuratedMode}
+      />
+
+      <AboutModal
+        open={openAbout}
+        onClose={() => setOpenAbout(false)}
+        mode={mode}
       />
     </>
   );

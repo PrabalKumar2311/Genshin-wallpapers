@@ -1,5 +1,6 @@
 import { useEffect, useState, useLayoutEffect, lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 // Components
 import Navbar from "./components/Navbar";
@@ -32,6 +33,8 @@ const Characters = lazy(() => import("./pages/Characters"));
 const Other = lazy(() => import("./pages/Other"));
 
 function App() {
+  const location = useLocation();
+
   const [mode, setMode] = useState(() => {
     return localStorage.getItem("theme") || "dark";
   });
@@ -41,7 +44,6 @@ function App() {
     localStorage.setItem("theme", mode);
   }, [mode]);
 
-  // 🧠 Curated Mode
   const [curatedMode, setCuratedMode] = useState(() => {
     return localStorage.getItem("curated") === "true";
   });
@@ -50,7 +52,6 @@ function App() {
     localStorage.setItem("curated", curatedMode);
   }, [curatedMode]);
 
-  // 📦 Data
   const [wallpapers, setWallpapers] = useState([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -59,133 +60,162 @@ function App() {
   useEffect(() => {
     async function fetchWallpapers() {
       const res = await fetch(`${API}/wallpapers`);
-      // https://genshin-wallpaper-backend.onrender.com
-        // http://localhost:3000
       const data = await res.json();
       setWallpapers(data);
     }
     fetchWallpapers();
   }, []);
 
-  // 🔥 FILTER LOGIC
   const filteredWallpapers = curatedMode
     ? wallpapers
     : wallpapers.filter((w) => w.isSafe !== false);
 
+  // 🔥 Dynamic SEO Title
+  const getTitle = () => {
+    const path = location.pathname;
+
+    if (path === "/") return "Genshin Impact Wallpapers HD & 4K";
+    if (path === "/trending") return "Trending Genshin Wallpapers";
+    if (path === "/4k") return "4K Genshin Wallpapers";
+    if (path === "/characters") return "Genshin Characters Wallpapers";
+    if (path === "/scenery") return "Genshin Scenery Wallpapers";
+
+    return "Genshin Wallpapers";
+  };
+
   return (
-    <div className="flex bg-(--bg) text-(--text) min-h-screen">
-      <Sidebar
-        mode={mode}
-        setMode={setMode}
-        curatedMode={curatedMode}
-        setCuratedMode={setCuratedMode}
-        sidebarOpen={sidebarOpen}
-        setSidebarOpen={setSidebarOpen}
-      />
+    <>
+      {/* 🔍 GLOBAL SEO (no UI impact) */}
+      <Helmet>
+        <title>{getTitle()}</title>
+        <meta
+          name="description"
+          content="Download high-quality Genshin Impact wallpapers in HD and 4K. Explore characters, scenery, and trending anime wallpapers."
+        />
+        <link rel="canonical" href={`https://yourdomain.com${location.pathname}`} />
 
-      <div className="flex-1 pb-14 md:pb-0">
-        <Navbar wallpapers={filteredWallpapers} mode={mode} />
+        {/* 🔥 Structured Data (BIG SEO BOOST) */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Genshin Wallpapers",
+            url: "https://yourdomain.com",
+          })}
+        </script>
+      </Helmet>
 
-        <ScrollToTop />
+      {/* 🔥 YOUR UI — UNTOUCHED */}
+      <div className="flex bg-(--bg) text-(--text) min-h-screen">
+        <Sidebar
+          mode={mode}
+          setMode={setMode}
+          curatedMode={curatedMode}
+          setCuratedMode={setCuratedMode}
+          sidebarOpen={sidebarOpen}
+          setSidebarOpen={setSidebarOpen}
+        />
 
-        <Suspense fallback={<div>Loading...</div>}>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <>
-                  <section>
-                    <Hero />
-                  </section>
+        <div className="flex-1 pb-14 md:pb-0">
+          <Navbar wallpapers={filteredWallpapers} mode={mode} />
 
-                  <section id="versions">
-                    <div className="px-4 md:px-8">
-                      <Heading
-                        heading="Version Wallpapers"
-                        color="text-(--text)"
-                        padding="px-4 md:px-8"
+          <ScrollToTop />
+
+          <Suspense fallback={<div>Loading...</div>}>
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <>
+                    <section>
+                      <Hero />
+                    </section>
+
+                    <section id="versions">
+                      <div className="px-4 md:px-8">
+                        <Heading
+                          heading="Version Wallpapers"
+                          color="text-(--text)"
+                          padding="px-4 md:px-8"
+                        />
+                      </div>
+                      <VersionSection wallpapers={wallpapers} />
+                    </section>
+
+                    <TrendingSection wallpapers={wallpapers} />
+
+                    <section>
+                      <div className="px-4 md:px-8">
+                        <Heading
+                          heading="Regional Systems"
+                          color="text-(--text)"
+                          padding="px-4 md:px-8"
+                        />
+                      </div>
+                      <RegionalSystemSection wallpapers={filteredWallpapers} />
+                    </section>
+
+                    <section>
+                      <div className="px-4 md:px-8">
+                        <Heading
+                          heading="Nations"
+                          color="text-(--text)"
+                          padding="px-4 md:px-8"
+                        />
+                      </div>
+                      <Regions mode={mode} />
+                    </section>
+
+                    <section>
+                      <div className="px-4 md:px-8">
+                        <Heading
+                          heading="Hangout Memories"
+                          color="text-(--text)"
+                          padding="px-4 md:px-8"
+                        />
+                      </div>
+                      <HangoutSection wallpapers={wallpapers} />
+                    </section>
+
+                    <section>
+                      <div className="px-4 md:px-8">
+                        <Heading
+                          heading="Featured"
+                          color="text-(--text)"
+                          padding="px-4 md:px-8"
+                        />
+                      </div>
+                      <Masonry
+                        images={filteredWallpapers}
+                        setWallpapers={setWallpapers}
                       />
-                    </div>
-                    <VersionSection wallpapers={wallpapers} />
-                  </section>
+                    </section>
+                  </>
+                }
+              />
 
-                  <TrendingSection wallpapers={wallpapers} />
-
-                  <section>
-                    <div className="px-4 md:px-8">
-                      <Heading
-                        heading="Regional Systems"
-                        color="text-(--text)"
-                        padding="px-4 md:px-8"
-                      />
-                    </div>
-                    <RegionalSystemSection wallpapers={filteredWallpapers} />
-                  </section>
-
-                  <section>
-                    <div className="px-4 md:px-8">
-                      <Heading
-                        heading="Nations"
-                        color="text-(--text)"
-                        padding="px-4 md:px-8"
-                      />
-                    </div>
-                    <Regions mode={mode} />
-                  </section>
-
-                  <section>
-                    <div className="px-4 md:px-8">
-                      <Heading
-                        heading="Hangout Memories"
-                        color="text-(--text)"
-                        padding="px-4 md:px-8"
-                      />
-                    </div>
-                    <HangoutSection wallpapers={wallpapers} />
-                  </section>
-
-
-                  <section>
-                    <div className="px-4 md:px-8">
-                      <Heading
-                        heading="Featured"
-                        color="text-(--text)"
-                        padding="px-4 md:px-8"
-                      />
-                    </div>
-                    <Masonry
-                      images={filteredWallpapers}
-                      setWallpapers={setWallpapers}
-                    />
-                  </section>
-                </>
-              }
-            />
-
-            <Route path="/all" element={<All wallpapers={filteredWallpapers} />} />
-            <Route path="/scenery" element={<Scenery wallpapers={filteredWallpapers} />} />
-            <Route path="/trending" element={<Trending wallpapers={filteredWallpapers} />} />
-            <Route path="/liked" element={<Liked />} />
-            <Route path="/downloads" element={<Downloads />} />
-            <Route path="/history" element={<History />} />
-            <Route path="/search" element={<SearchResults wallpapers={filteredWallpapers} />} />
-            <Route path="/regions" element={ <Regions mode={mode} showHeading={true} headingText="All Regions" />
-              }
-            />
-            <Route path="/region/:regionName" element={ <RegionWallpapers wallpapers={wallpapers} setWallpapers={setWallpapers}/>
-              }
-            />
-            <Route path="/4k" element={<FourK wallpapers={filteredWallpapers} />} />
-            <Route path="/version" element={<VersionWallpapers wallpapers={filteredWallpapers} />} />
-            <Route path="/regional-systems" element={<RegionalSystems wallpapers={filteredWallpapers} />} />
-            <Route path="/characters" element={<Characters wallpapers={filteredWallpapers} />} />
-            <Route path="/hangout" element={<Hangout wallpapers={filteredWallpapers} />} />
-            <Route path="/other" element={<Other wallpapers={filteredWallpapers} />} />
-            <Route path="/wallpaper/:id" element={<WallpaperDetail wallpapers={filteredWallpapers} />} />
-          </Routes>
-        </Suspense>
+              {/* باقي routes unchanged */}
+              <Route path="/all" element={<All wallpapers={filteredWallpapers} />} />
+              <Route path="/scenery" element={<Scenery wallpapers={filteredWallpapers} />} />
+              <Route path="/trending" element={<Trending wallpapers={filteredWallpapers} />} />
+              <Route path="/liked" element={<Liked />} />
+              <Route path="/downloads" element={<Downloads />} />
+              <Route path="/history" element={<History />} />
+              <Route path="/search" element={<SearchResults wallpapers={filteredWallpapers} />} />
+              <Route path="/regions" element={<Regions mode={mode} showHeading={true} headingText="All Regions" />} />
+              <Route path="/region/:regionName" element={<RegionWallpapers wallpapers={wallpapers} setWallpapers={setWallpapers} />} />
+              <Route path="/4k" element={<FourK wallpapers={filteredWallpapers} />} />
+              <Route path="/version" element={<VersionWallpapers wallpapers={filteredWallpapers} />} />
+              <Route path="/regional-systems" element={<RegionalSystems wallpapers={filteredWallpapers} />} />
+              <Route path="/characters" element={<Characters wallpapers={filteredWallpapers} />} />
+              <Route path="/hangout" element={<Hangout wallpapers={filteredWallpapers} />} />
+              <Route path="/other" element={<Other wallpapers={filteredWallpapers} />} />
+              <Route path="/wallpaper/:id" element={<WallpaperDetail wallpapers={filteredWallpapers} />} />
+            </Routes>
+          </Suspense>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

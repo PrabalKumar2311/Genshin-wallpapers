@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Home -->
+  <url>
+    <loc>https://genshinwallpapers.netlify.app/</loc>
+  </url>
+
+  <!-- Main Pages -->
+  <url><loc>https://genshinwallpapers.netlify.app/all</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/trending</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/characters</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/scenery</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/regions</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/version</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/regional-systems</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/4k</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/hangout</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/other</loc></url>
+
+  <!-- Utility Pages -->
+  <url><loc>https://genshinwallpapers.netlify.app/search</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/liked</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/downloads</loc></url>
+  <url><loc>https://genshinwallpapers.netlify.app/history</loc></url>
+
+</urlset>

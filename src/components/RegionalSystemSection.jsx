@@ -8,7 +8,6 @@ function RegionalSystemSection({ wallpapers }) {
 
   useEffect(() => {
     if (wallpapers && wallpapers.length > 0) {
-      // small delay = smoother UX
       setTimeout(() => setLoading(false), 300);
     }
   }, [wallpapers]);
@@ -19,7 +18,6 @@ function RegionalSystemSection({ wallpapers }) {
 
   return (
     <div className="px-4 md:px-8 pb-10 text-white">
-      {/* 🔥 GRID */}
       <div
         className="
         mt-4
@@ -30,6 +28,8 @@ function RegionalSystemSection({ wallpapers }) {
         xl:grid-cols-4 
         gap-5
       "
+        role="region"
+        aria-label="Regional systems wallpapers"
       >
         {/* 🧊 SKELETON */}
         {loading &&
@@ -59,11 +59,19 @@ function RegionalSystemSection({ wallpapers }) {
                       : navigate(`/wallpaper/${item._id}`)
                   }
                   className="h-60 md:h-60 xl:h-50 relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
+                  role="button"
+                  aria-label={
+                    isLast
+                      ? "View all regional system wallpapers"
+                      : `Open wallpaper ${item.name}`
+                  }
                 >
                   {/* IMAGE */}
                   <img
                     src={optimizedUrl}
-                    alt={item.name}
+                    alt={`Genshin Impact regional system wallpaper ${item.name}`}
+                    loading="lazy"
+                    decoding="async"
                     className={`
                       w-full h-full object-cover transition duration-500
                       ${isLast ? "blur-sm scale-110" : "group-hover:scale-110"}
@@ -73,38 +81,36 @@ function RegionalSystemSection({ wallpapers }) {
                   {/* GRADIENT */}
                   <div
                     className={`
-    absolute inset-0 bg-linear-to-t
-    ${
-      isLast
-        ? "from-black/80 via-black/60 to-black/40"
-        : "from-black/80 via-black/30 to-transparent"
-    }
-    opacity-0 group-hover:opacity-100
-    transition duration-300
-  `}
+                      absolute inset-0 bg-linear-to-t
+                      ${
+                        isLast
+                          ? "from-black/80 via-black/60 to-black/40"
+                          : "from-black/80 via-black/30 to-transparent"
+                      }
+                      opacity-0 group-hover:opacity-100
+                      transition duration-300
+                    `}
                   />
 
                   {/* NORMAL CARD */}
                   {!isLast && (
                     <div
-                      className="absolute inset-0 flex flex-col justify-end p-4 translate-y-3 group-hover:translate-y-0
-      transition duration-300"
+                      className="absolute inset-0 flex flex-col justify-end p-4 translate-y-3 group-hover:translate-y-0 transition duration-300"
                     >
                       <h3
                         className="
-      text-lg font-semibold text-white
-      opacity-0 group-hover:opacity-100
-
-    "
+                          text-lg font-semibold text-white
+                          opacity-0 group-hover:opacity-100
+                        "
                       >
                         {item.name}
                       </h3>
 
                       <p
                         className="
-      text-xs text-white/70
-      opacity-0 group-hover:opacity-100
-    "
+                          text-xs text-white/70
+                          opacity-0 group-hover:opacity-100
+                        "
                       >
                         {item.tribe || `${item.file?.resolution} px`}
                       </p>
@@ -114,7 +120,9 @@ function RegionalSystemSection({ wallpapers }) {
                   {/* VIEW ALL CARD */}
                   {isLast && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                      <h3 className="text-lg font-semibold mb-2">View All</h3>
+                      <h3 className="text-lg font-semibold mb-2">
+                        View All
+                      </h3>
 
                       <button
                         onClick={(e) => {
@@ -126,6 +134,7 @@ function RegionalSystemSection({ wallpapers }) {
                           bg-white/10 border border-white/20
                           hover:bg-white/20 transition
                         "
+                        aria-label="Explore all regional system wallpapers"
                       >
                         <span className="flex items-center gap-1">
                           Explore

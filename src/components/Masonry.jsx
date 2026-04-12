@@ -9,7 +9,6 @@ function Masonry({ images, withPadding = true }) {
     return url.replace("/upload/", "/upload/w_800,q_auto,f_auto/");
   }
 
-  // 🧠 simple loading (same feel as before)
   useEffect(() => {
     if (images && images.length > 0) {
       const timer = setTimeout(() => setLoading(false), 300);
@@ -18,9 +17,12 @@ function Masonry({ images, withPadding = true }) {
   }, [images]);
 
   return (
-    <div className={withPadding ? "px-4 md:px-8" : ""}>
-      
-      {/* 🔥 GRID (stable, no glitch) */}
+    <div
+      className={withPadding ? "px-4 md:px-8" : ""}
+      role="region"
+      aria-label="Wallpaper grid"
+    >
+      {/* 🔥 GRID */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
 
         {/* 🧊 SKELETON */}
@@ -42,13 +44,15 @@ function Masonry({ images, withPadding = true }) {
                 key={image._id}
                 to={`/wallpaper/${image._id}`}
                 className="break-inside-avoid relative rounded-2xl overflow-hidden group cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)] block"
+                aria-label={`Open wallpaper ${image.name}`}
               >
                 {/* IMAGE */}
                 <img
                   src={optimizedUrl}
-                  alt={image.name}
-                  className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                  alt={`Genshin Impact wallpaper ${image.name}`}
                   loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
                 />
 
                 {/* GRADIENT */}
