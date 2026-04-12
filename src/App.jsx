@@ -31,6 +31,7 @@ const Trending = lazy(() => import("./pages/Trending"));
 const Hangout = lazy(() => import("./pages/Hangout"));
 const Characters = lazy(() => import("./pages/Characters"));
 const Other = lazy(() => import("./pages/Other"));
+import NotFound from "./pages/NotFound"
 
 function App() {
   const location = useLocation();
@@ -106,7 +107,7 @@ function App() {
       </Helmet>
 
       {/* 🔥 YOUR UI — UNTOUCHED */}
-      <div className="flex bg-(--bg) text-(--text) min-h-screen">
+      <div className="flex bg-(--bg) text-(--text) min-h-screen transition-colors duration-550">
         <Sidebar
           mode={mode}
           setMode={setMode}
@@ -194,7 +195,7 @@ function App() {
                 }
               />
 
-              {/* باقي routes unchanged */}
+              {/* routes unchanged */}
               <Route path="/all" element={<All wallpapers={filteredWallpapers} />} />
               <Route path="/scenery" element={<Scenery wallpapers={filteredWallpapers} />} />
               <Route path="/trending" element={<Trending wallpapers={filteredWallpapers} />} />
@@ -211,6 +212,7 @@ function App() {
               <Route path="/hangout" element={<Hangout wallpapers={filteredWallpapers} />} />
               <Route path="/other" element={<Other wallpapers={filteredWallpapers} />} />
               <Route path="/wallpaper/:id" element={<WallpaperDetail wallpapers={filteredWallpapers} />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </div>

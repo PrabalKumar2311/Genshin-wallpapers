@@ -54,7 +54,7 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
     <>
       {/* 🖥 Desktop Sidebar */}
       <div
-        className={`hidden md:flex flex-col justify-between w-16 h-screen sticky top-0 bg-(--bg) border-r ${
+        className={`hidden md:flex flex-col justify-between transition-colors duration-550 w-16 h-screen sticky top-0 bg-(--bg) border-r ${
           mode === "dark" ? "border-white/10" : "border-gray-300"
         } py-4 z-40`} ref={desktopMenuRef}
       >
@@ -79,8 +79,8 @@ function Sidebar({ mode, setMode, curatedMode, setCuratedMode }) {
                     onClick={() => navigate(item.path)}
                     className={`w-10 h-10 flex items-center justify-center rounded-lg ${
                       active
-                        ? "text-yellow-400 bg-white/10"
-                        : "text-gray-500 hover:text-yellow-400 hover:bg-white/5"
+                        ? "text-yellow-400 bg-(--text)/10"
+                        : "text-gray-500 hover:text-yellow-400 hover:bg-(--text)/5"
                     }`}
                   >
                     <Icon className="w-5 h-5" />

@@ -49,11 +49,6 @@ function AboutModal({ open, onClose, mode }) {
             Content is intended for personal use only. If you are a creator and
             want your work removed, please contact us.
           </p>
-
-          <p className="text-xs text-gray-500 pt-2 border-t border-white/10">
-            {/* Built with ❤️ using React, modern UI/UX practices, and optimized */}
-            asset delivery.
-          </p>
         </div>
       </div>
     </div>
