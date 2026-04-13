@@ -165,9 +165,9 @@ function WallpaperDetail({ wallpapers }) {
 
   if (!wallpaper) {
     return (
-      <div className="h-screen flex items-center justify-center text-white text-lg">
-        Loading...
-      </div>
+      <div className="flex items-center justify-center h-screen">
+                <div className="w-8 h-8 border-[3px] border-zinc-300 border-t-zinc-900 rounded-full animate-spin"></div>
+              </div>
     );
   }
 

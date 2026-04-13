@@ -1,16 +1,16 @@
 // Sample
-import aino from "../public/images/aino.jpg";
-import angel from "../public/images/angel.jpg";
-import chasca from "../public/images/chasca.jpg";
-import citlali from "../public/images/citlali.jpg";
-import lmao from "../public/images/lmao.jpg";
-import mualani from "../public/images/mualani.jpg";
-import xilonen from "../public/images/xilonen.jpg";
-import boy from "../public/images/boy.jpg";
-import lauma from "../public/images/lauma.jpg";
-import flins from "../public/images/flins.jpg";
-import kinich from "../public/images/kinich.jpg";
-import varka from "../public/images/varka.jpg";
+// import aino from "../public/images/aino.jpg";
+// import angel from "../public/images/angel.jpg";
+// import chasca from "../public/images/chasca.jpg";
+// import citlali from "../public/images/citlali.jpg";
+// import lmao from "../public/images/lmao.jpg";
+// import mualani from "../public/images/mualani.jpg";
+// import xilonen from "../public/images/xilonen.jpg";
+// import boy from "../public/images/boy.jpg";
+// import lauma from "../public/images/lauma.jpg";
+// import flins from "../public/images/flins.jpg";
+// import kinich from "../public/images/kinich.jpg";
+// import varka from "../public/images/varka.jpg";
 
 //Regions
 import Monstadt from "../public/regions/images/Monstadt.jpg";

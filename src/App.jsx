@@ -3,17 +3,19 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 
 // Components
-import Navbar from "./components/Navbar";
-import Sidebar from "./components/Sidebar";
-import Heading from "./components/Heading";
-import Hero from "./components/Hero";
+const Navbar = lazy(() => import("./components/Navbar"));
+const Sidebar = lazy(() => import("./components/Sidebar"));
+const Heading = lazy(() => import("./components/Heading"));
+const Hero = lazy(() => import("./components/Hero"));
 const Masonry = lazy(() => import("./components/Masonry"));
-import Regions from "./components/Regions";
-import VersionSection from "./components/VersionSection";
-import RegionalSystemSection from "./components/RegionalSystemSection";
-import ScrollToTop from "./components/ScrollToTop";
-import HangoutSection from "./components/HangoutSection";
-import TrendingSection from "./components/TrendingSection";
+const Regions = lazy(() => import("./components/Regions"));
+const VersionSection = lazy(() => import("./components/VersionSection"));
+const RegionalSystemSection = lazy(
+  () => import("./components/RegionalSystemSection"),
+);
+const ScrollToTop = lazy(() => import("./components/ScrollToTop"));
+const HangoutSection = lazy(() => import("./components/HangoutSection"));
+const TrendingSection = lazy(() => import("./components/TrendingSection"));
 
 // Pages
 const Liked = lazy(() => import("./pages/Liked"));
@@ -31,7 +33,7 @@ const Trending = lazy(() => import("./pages/Trending"));
 const Hangout = lazy(() => import("./pages/Hangout"));
 const Characters = lazy(() => import("./pages/Characters"));
 const Other = lazy(() => import("./pages/Other"));
-import NotFound from "./pages/NotFound"
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
   const location = useLocation();
@@ -93,7 +95,10 @@ function App() {
           name="description"
           content="Download high-quality Genshin Impact wallpapers in HD and 4K. Explore characters, scenery, and trending anime wallpapers."
         />
-        <link rel="canonical" href={`https://yourdomain.com${location.pathname}`} />
+        <link
+          rel="canonical"
+          href={`https://yourdomain.com${location.pathname}`}
+        />
 
         {/* 🔥 Structured Data (BIG SEO BOOST) */}
         <script type="application/ld+json">
@@ -122,7 +127,13 @@ function App() {
 
           <ScrollToTop />
 
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex items-center justify-center h-screen">
+                <div className="w-8 h-8 border-[3px] border-zinc-300 border-t-zinc-900 rounded-full animate-spin"></div>
+              </div>
+            }
+          >
             <Routes>
               <Route
                 path="/"
@@ -196,22 +207,72 @@ function App() {
               />
 
               {/* routes unchanged */}
-              <Route path="/all" element={<All wallpapers={filteredWallpapers} />} />
-              <Route path="/scenery" element={<Scenery wallpapers={filteredWallpapers} />} />
-              <Route path="/trending" element={<Trending wallpapers={filteredWallpapers} />} />
+              <Route
+                path="/all"
+                element={<All wallpapers={filteredWallpapers} />}
+              />
+              <Route
+                path="/scenery"
+                element={<Scenery wallpapers={filteredWallpapers} />}
+              />
+              <Route
+                path="/trending"
+                element={<Trending wallpapers={filteredWallpapers} />}
+              />
               <Route path="/liked" element={<Liked />} />
               <Route path="/downloads" element={<Downloads />} />
               <Route path="/history" element={<History />} />
-              <Route path="/search" element={<SearchResults wallpapers={filteredWallpapers} />} />
-              <Route path="/regions" element={<Regions mode={mode} showHeading={true} headingText="All Regions" />} />
-              <Route path="/region/:regionName" element={<RegionWallpapers wallpapers={wallpapers} setWallpapers={setWallpapers} />} />
-              <Route path="/4k" element={<FourK wallpapers={filteredWallpapers} />} />
-              <Route path="/version" element={<VersionWallpapers wallpapers={filteredWallpapers} />} />
-              <Route path="/regional-systems" element={<RegionalSystems wallpapers={filteredWallpapers} />} />
-              <Route path="/characters" element={<Characters wallpapers={filteredWallpapers} />} />
-              <Route path="/hangout" element={<Hangout wallpapers={filteredWallpapers} />} />
-              <Route path="/other" element={<Other wallpapers={filteredWallpapers} />} />
-              <Route path="/wallpaper/:id" element={<WallpaperDetail wallpapers={filteredWallpapers} />} />
+              <Route
+                path="/search"
+                element={<SearchResults wallpapers={filteredWallpapers} />}
+              />
+              <Route
+                path="/regions"
+                element={
+                  <Regions
+                    mode={mode}
+                    showHeading={true}
+                    headingText="All Regions"
+                  />
+                }
+              />
+              <Route
+                path="/region/:regionName"
+                element={
+                  <RegionWallpapers
+                    wallpapers={wallpapers}
+                    setWallpapers={setWallpapers}
+                  />
+                }
+              />
+              <Route
+                path="/4k"
+                element={<FourK wallpapers={filteredWallpapers} />}
+              />
+              <Route
+                path="/version"
+                element={<VersionWallpapers wallpapers={filteredWallpapers} />}
+              />
+              <Route
+                path="/regional-systems"
+                element={<RegionalSystems wallpapers={filteredWallpapers} />}
+              />
+              <Route
+                path="/characters"
+                element={<Characters wallpapers={filteredWallpapers} />}
+              />
+              <Route
+                path="/hangout"
+                element={<Hangout wallpapers={filteredWallpapers} />}
+              />
+              <Route
+                path="/other"
+                element={<Other wallpapers={filteredWallpapers} />}
+              />
+              <Route
+                path="/wallpaper/:id"
+                element={<WallpaperDetail wallpapers={filteredWallpapers} />}
+              />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
