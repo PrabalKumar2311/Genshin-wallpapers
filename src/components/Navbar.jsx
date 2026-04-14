@@ -12,18 +12,21 @@ function Navbar({ wallpapers, mode }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const navItems = useMemo(() => [
-    { label: "All", path: "/all" },
-    { label: "Trending", path: "/trending" },
-    { label: "Characters", path: "/characters" },
-    { label: "4K", path: "/4k" },
-    { label: "Scenery", path: "/scenery" },
-    { label: "Nations", path: "/regions" },
-    { label: "Version Wallpapers", path: "/version" },
-    { label: "Regional Systems", path: "/regional-systems" },
-    { label: "Hangout Memories", path: "/hangout" },
-    { label: "Other", path: "/other" },
-  ], []);
+  const navItems = useMemo(
+    () => [
+      { label: "All", path: "/all" },
+      { label: "Trending", path: "/trending" },
+      { label: "Characters", path: "/characters" },
+      { label: "4K", path: "/4k" },
+      { label: "Scenery", path: "/scenery" },
+      { label: "Nations", path: "/regions" },
+      { label: "Version Wallpapers", path: "/version" },
+      { label: "Regional Systems", path: "/regional-systems" },
+      { label: "Hangout Memories", path: "/hangout" },
+      { label: "Other", path: "/other" },
+    ],
+    [],
+  );
 
   useEffect(() => {
     const handleResize = () => {
@@ -67,11 +70,14 @@ function Navbar({ wallpapers, mode }) {
     setSearchExpanded(false);
   }, [query, navigate]);
 
-  const handleNavClick = useCallback((path) => {
-    navigate(path);
-    setIsMenuOpen(false);
-    setSearchExpanded(false);
-  }, [navigate]);
+  const handleNavClick = useCallback(
+    (path) => {
+      navigate(path);
+      setIsMenuOpen(false);
+      setSearchExpanded(false);
+    },
+    [navigate],
+  );
 
   function closeMobileSearch() {
     setQuery("");
@@ -88,7 +94,6 @@ function Navbar({ wallpapers, mode }) {
     >
       {/* TOP BAR */}
       <div className="flex items-center px-4 md:px-8 py-2 gap-2 md:gap-4">
-        
         {/* LOGO */}
         <h1
           onClick={() => handleNavClick("/")}
@@ -117,42 +122,51 @@ function Navbar({ wallpapers, mode }) {
             )}
           </div>
 
-          {debouncedQuery && suggestions.length > 0 && (
+          {debouncedQuery && (
             <div
               className="absolute top-12 w-full bg-(--bg) border border-(--text)/10 rounded-2xl shadow-2xl overflow-hidden z-50"
               role="listbox"
             >
-              {suggestions.map((item) => (
-                <div
-                  key={item._id}
-                  onClick={() => {
-                    navigate(`/wallpaper/${item._id}`);
-                    setQuery("");
-                    setIsMenuOpen(false);
-                  }}
-                  className="flex items-center gap-3 p-3 hover:bg-(--text)/5 cursor-pointer transition"
-                  role="option"
-                >
-                  <img
-                    src={item.imageUrl}
-                    className="w-12 h-12 object-cover rounded-lg"
-                    alt={item.name}
-                    loading="lazy"
-                  />
-                  <div className="flex flex-col">
-                    <span className="text-sm font-medium">{item.name}</span>
-                    <span className="text-xs text-(--text)/50">
-                      {item.category} • {item.region} {item.is4K && "• 4K"}
-                    </span>
+              {suggestions.length > 0 ? (
+                <>
+                  {suggestions.map((item) => (
+                    <div
+                      key={item._id}
+                      onClick={() => {
+                        navigate(`/wallpaper/${item._id}`);
+                        setQuery("");
+                        setIsMenuOpen(false);
+                      }}
+                      className="flex items-center gap-3 p-3 hover:bg-(--text)/5 cursor-pointer"
+                    >
+                      <img
+                        src={item.imageUrl}
+                        className="w-12 h-12 object-cover rounded-lg"
+                        alt={item.name}
+                      />
+                      <div>
+                        <span className="text-sm font-medium">{item.name}{" "}</span>
+                        <span className="text-xs text-(--text)/50">
+                          {item.category} • {item.region} {item.is4K && "• 4K"}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+
+                  {/* ✅ ONLY show when results exist */}
+                  <div
+                    onClick={handleSearch}
+                    className="p-3 text-center text-yellow-400 cursor-pointer"
+                  >
+                    View all results →
                   </div>
+                </>
+              ) : (
+                <div className="p-4 text-center text-sm text-(--text)/50">
+                  No results found for{" "}
+                  <span className="text-yellow-400">"{debouncedQuery}"</span>
                 </div>
-              ))}
-              <div
-                onClick={handleSearch}
-                className="p-3 text-center text-sm text-yellow-400 hover:bg-(--text)/5 cursor-pointer"
-              >
-                View all results →
-              </div>
+              )}
             </div>
           )}
         </div>
@@ -188,16 +202,64 @@ function Navbar({ wallpapers, mode }) {
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                   placeholder="Search wallpapers..."
-                  aria-label="Search wallpapers"
-                  className="bg-transparent outline-none w-full text-base placeholder:text-(--text)/50"
+                  className="bg-transparent outline-none w-full text-base"
                   autoFocus
                 />
                 {query && (
-                  <button onClick={() => setQuery("")} aria-label="Clear search">
+                  <button onClick={() => setQuery("")}>
                     <X size={24} />
                   </button>
                 )}
               </div>
+
+              {/* 🔥 ADD THIS (mobile suggestions) */}
+              {debouncedQuery && (
+                <div className="absolute top-14 left-0 right-0 bg-(--bg) border border-(--text)/10 rounded-2xl shadow-2xl overflow-hidden z-50 overflow-y-auto">
+                  {suggestions.length > 0 ? (
+                    <>
+                      {suggestions.map((item) => (
+                        <div
+                          key={item._id}
+                          onClick={() => {
+                            navigate(`/wallpaper/${item._id}`);
+                            setQuery("");
+                            setIsMenuOpen(false);
+                          }}
+                          className="flex items-center gap-3 p-3 hover:bg-(--text)/5 cursor-pointer"
+                        >
+                          <img
+                            src={item.imageUrl}
+                            className="w-12 h-12 object-cover rounded-lg"
+                            alt={item.name}
+                          />
+                          <div>
+                            <span className="text-sm font-medium">
+                              {item.name}{" "}
+                            </span>
+                            <span className="text-xs text-(--text)/50">
+                              {item.category} • {item.region}{" "}
+                              {item.is4K && "• 4K"}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+
+                      {/* ✅ THIS IS THE NEW PART */}
+                      <div
+                        onClick={handleSearch}
+                        className="p-3 text-center text-yellow-400 cursor-pointer"
+                      >
+                        View all results →
+                      </div>
+                    </>
+                  ) : (
+                    <div className="p-4 text-center text-sm text-(--text)/50">
+                      No results found for "
+                      <span className="text-yellow-400">{debouncedQuery}</span>"
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
             <button
               onClick={closeMobileSearch}
