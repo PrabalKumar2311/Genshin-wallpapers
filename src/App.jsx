@@ -151,10 +151,10 @@ function App() {
                           padding="px-4 md:px-8"
                         />
                       </div>
-                      <VersionSection wallpapers={wallpapers} />
+                      <VersionSection wallpapers={filteredWallpapers} />
                     </section>
 
-                    <TrendingSection wallpapers={wallpapers} />
+                    <TrendingSection wallpapers={filteredWallpapers} />
 
                     <section>
                       <div className="px-4 md:px-8">
@@ -186,7 +186,7 @@ function App() {
                           padding="px-4 md:px-8"
                         />
                       </div>
-                      <HangoutSection wallpapers={wallpapers} />
+                      <HangoutSection wallpapers={filteredWallpapers} />
                     </section>
 
                     <section>
