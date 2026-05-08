@@ -21,19 +21,12 @@ const TrendingSection = lazy(() => import("./components/TrendingSection"));
 const Liked = lazy(() => import("./pages/Liked"));
 const Downloads = lazy(() => import("./pages/Downloads"));
 const History = lazy(() => import("./pages/History"));
-const VersionWallpapers = lazy(() => import("./pages/VersionWallpapers"));
-const RegionalSystems = lazy(() => import("./pages/RegionSystems"));
 const WallpaperDetail = lazy(() => import("./pages/WallpaperDetail"));
-const FourK = lazy(() => import("./pages/FourK"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const RegionWallpapers = lazy(() => import("./pages/RegionWallpapers"));
-const All = lazy(() => import("./pages/All"));
-const Scenery = lazy(() => import("./pages/Scenery"));
-const Trending = lazy(() => import("./pages/Trending"));
-const Hangout = lazy(() => import("./pages/Hangout"));
-const Characters = lazy(() => import("./pages/Characters"));
-const Other = lazy(() => import("./pages/Other"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+
+const WallpaperGrid = lazy(() => import("./pages/WallpaperGrid"));
 
 function App() {
   const location = useLocation();
@@ -206,26 +199,26 @@ function App() {
                 }
               />
 
-              {/* routes unchanged */}
               <Route
-                path="/all"
-                element={<All wallpapers={filteredWallpapers} />}
+                path="/liked"
+                element={<Liked wallpapers={filteredWallpapers} />}
               />
+
               <Route
-                path="/scenery"
-                element={<Scenery wallpapers={filteredWallpapers} />}
+                path="/history"
+                element={<History wallpapers={filteredWallpapers} />}
               />
+
               <Route
-                path="/trending"
-                element={<Trending wallpapers={filteredWallpapers} />}
+                path="/downloads"
+                element={<Downloads wallpapers={filteredWallpapers} />}
               />
-              <Route path="/liked" element={<Liked />} />
-              <Route path="/downloads" element={<Downloads />} />
-              <Route path="/history" element={<History />} />
+
               <Route
                 path="/search"
                 element={<SearchResults wallpapers={filteredWallpapers} />}
               />
+
               <Route
                 path="/regions"
                 element={
@@ -236,6 +229,22 @@ function App() {
                   />
                 }
               />
+
+              <Route
+                path="/all"
+                element={
+                  <WallpaperGrid
+                    wallpapers={filteredWallpapers}
+                    title="All Genshin Impact Wallpapers HD & 4K"
+                    description="Browse all Genshin Impact wallpapers in HD and 4K."
+                    canonical="https://genshinwallpapers.netlify.app/all"
+                    heading="All Wallpapers"
+                    filterFn={() => true}
+                    hiddenText="Browse all Genshin wallpapers."
+                  />
+                }
+              />
+
               <Route
                 path="/region/:regionName"
                 element={
@@ -245,29 +254,125 @@ function App() {
                   />
                 }
               />
+
               <Route
-                path="/4k"
-                element={<FourK wallpapers={filteredWallpapers} />}
+                path="/scenery"
+                element={
+                  <WallpaperGrid
+                    wallpapers={filteredWallpapers}
+                    title="Genshin Impact Scenery Wallpapers HD & 4K"
+                    description="Download Genshin Impact scenery wallpapers in HD and 4K."
+                    canonical="https://genshinwallpapers.netlify.app/scenery"
+                    heading="Scenery Wallpapers"
+                    filterFn={(w) => w.category === "scenery"}
+                    hiddenText="Discover Genshin scenery wallpapers."
+                  />
+                }
               />
+
               <Route
                 path="/version"
-                element={<VersionWallpapers wallpapers={filteredWallpapers} />}
+                element={
+                  <WallpaperGrid
+                    wallpapers={filteredWallpapers}
+                    title="Genshin Impact Version Wallpapers HD & 4K"
+                    description="Download Genshin Impact version wallpapers in HD and 4K."
+                    canonical="https://genshinwallpapers.netlify.app/version"
+                    heading="Version Wallpapers"
+                    filterFn={(w) => w.category === "version"}
+                    hiddenText="Discover Genshin version wallpapers."
+                  />
+                }
               />
+
               <Route
                 path="/regional-systems"
-                element={<RegionalSystems wallpapers={filteredWallpapers} />}
+                element={
+                  <WallpaperGrid
+                    wallpapers={filteredWallpapers}
+                    title="Genshin Impact Regional Systems Wallpapers HD & 4K"
+                    description="Download Genshin Impact regional systems wallpapers in HD and 4K."
+                    canonical="https://genshinwallpapers.netlify.app/regional-systems"
+                    heading="Regional Systems Wallpapers"
+                    filterFn={(w) => w.category === "regional-system"}
+                    hiddenText="Discover Genshin regional systems wallpapers."
+                  />
+                }
               />
+
+              <Route
+                path="/trending"
+                element={
+                  <WallpaperGrid
+                    wallpapers={filteredWallpapers}
+                    title="Trending Genshin Impact Wallpapers HD & 4K"
+                    description="Browse trending Genshin wallpapers."
+                    canonical="https://genshinwallpapers.netlify.app/trending"
+                    heading="Trending Wallpapers"
+                    filterFn={(w) => w.isTrending}
+                    hiddenText="Trending Genshin wallpapers."
+                  />
+                }
+              />
+
+              <Route
+                path="/4k"
+                element={
+                  <WallpaperGrid
+                    wallpapers={filteredWallpapers}
+                    title="4K Genshin Impact Wallpapers"
+                    description="Download Genshin Impact 4K wallpapers."
+                    canonical="https://genshinwallpapers.netlify.app/4k"
+                    heading="4K Wallpapers"
+                    filterFn={(w) => w.is4K}
+                    hiddenText="4K Genshin wallpapers."
+                  />
+                }
+              />
+
               <Route
                 path="/characters"
-                element={<Characters wallpapers={filteredWallpapers} />}
+                element={
+                  <WallpaperGrid
+                    wallpapers={filteredWallpapers}
+                    title="Genshin Character Wallpapers HD & 4K"
+                    description="Browse Genshin Impact character wallpapers."
+                    canonical="https://genshinwallpapers.netlify.app/characters"
+                    heading="Character Wallpapers"
+                    filterFn={(w) => w.category === "character"}
+                    hiddenText="Character wallpapers from Genshin Impact."
+                  />
+                }
               />
+
               <Route
                 path="/hangout"
-                element={<Hangout wallpapers={filteredWallpapers} />}
+                element={
+                  <WallpaperGrid
+                    wallpapers={filteredWallpapers}
+                    title="Genshin Hangout Wallpapers"
+                    description="Explore Genshin Impact hangout wallpapers."
+                    canonical="https://genshinwallpapers.netlify.app/hangout"
+                    heading="Hangout Wallpapers"
+                    filterFn={(w) => w.category === "hangout"}
+                    hiddenText="Hangout wallpapers from Genshin Impact."
+                  />
+                }
               />
+
               <Route
                 path="/other"
-                element={<Other wallpapers={filteredWallpapers} />}
+                element={
+                  <WallpaperGrid
+                    wallpapers={filteredWallpapers}
+                    title="Other Genshin Wallpapers"
+                    description="Browse other Genshin wallpapers."
+                    canonical="https://genshinwallpapers.netlify.app/other"
+                    heading="Other Wallpapers"
+                    filterFn={(w) => w.category === "other"}
+                    hiddenText="Other Genshin wallpapers."
+                  />
+                }
               />
               <Route
                 path="/wallpaper/:id"
