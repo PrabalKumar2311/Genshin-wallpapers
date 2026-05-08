@@ -32,6 +32,7 @@ function NotFound() {
 
         <Link
           to="/"
+          replace={true}
           className="mt-6 px-6 py-2 rounded-xl bg-(--text) text-(--bg) font-medium hover:opacity-80 transition"
         >
           Go to Home

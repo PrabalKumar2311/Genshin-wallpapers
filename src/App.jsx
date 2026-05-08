@@ -260,9 +260,11 @@ function App() {
                 element={
                   <WallpaperGrid
                     wallpapers={filteredWallpapers}
+                    
                     title="Genshin Impact Scenery Wallpapers HD & 4K"
                     description="Download Genshin Impact scenery wallpapers in HD and 4K."
                     canonical="https://genshinwallpapers.netlify.app/scenery"
+
                     heading="Scenery Wallpapers"
                     filterFn={(w) => w.category === "scenery"}
                     hiddenText="Discover Genshin scenery wallpapers."
@@ -280,6 +282,7 @@ function App() {
                     canonical="https://genshinwallpapers.netlify.app/version"
                     heading="Version Wallpapers"
                     filterFn={(w) => w.category === "version"}
+                    sortFn={(a, b) => b.name.localeCompare(a.name)}
                     hiddenText="Discover Genshin version wallpapers."
                   />
                 }

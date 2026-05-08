@@ -11,6 +11,7 @@ function WallpaperGrid({
   heading,
   filterFn,
   hiddenText,
+  sortFn,
 }) {
   const [loading, setLoading] = useState(true);
 
@@ -59,7 +60,7 @@ function WallpaperGrid({
             ))}
 
           {!loading &&
-            wallpapers.filter(filterFn).map((item) => {
+            wallpapers.filter(filterFn).sort(sortFn).map((item) => {
               const optimizedUrl = getOptimizedUrl(item.imageUrl);
 
               return (
