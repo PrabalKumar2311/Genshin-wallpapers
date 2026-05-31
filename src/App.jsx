@@ -81,25 +81,63 @@ function App() {
 
   return (
     <>
-      {/* 🔍 GLOBAL SEO (no UI impact) */}
       <Helmet>
-        <title>{getTitle()}</title>
+        <title>
+          Genshin Impact Wallpapers HD & 4K Download | Genshin Walls
+        </title>
+
         <meta
           name="description"
-          content="Download high-quality Genshin Impact wallpapers in HD and 4K. Explore characters, scenery, and trending anime wallpapers."
-        />
-        <link
-          rel="canonical"
-          href={`https://yourdomain.com${location.pathname}`}
+          content="Download stunning Genshin Impact wallpapers in HD and 4K. Browse character wallpapers, scenery wallpapers, nation themes, version artwork, hangout memories, and more."
         />
 
-        {/* 🔥 Structured Data (BIG SEO BOOST) */}
+        <meta
+          name="keywords"
+          content="Genshin Impact wallpapers, Genshin wallpapers, 4K wallpapers, anime wallpapers, Furina wallpapers, Raiden Shogun wallpapers, Arlecchino wallpapers, Nahida wallpapers"
+        />
+
+        <link rel="canonical" href="https://genshinwallpapers.netlify.app/" />
+
+        {/* Open Graph */}
+        <meta
+          property="og:title"
+          content="Genshin Impact Wallpapers HD & 4K Download"
+        />
+
+        <meta
+          property="og:description"
+          content="Download stunning Genshin Impact wallpapers in HD and 4K for desktop and mobile."
+        />
+
+        <meta
+          property="og:url"
+          content="https://genshinwallpapers.netlify.app/"
+        />
+
+        <meta property="og:type" content="website" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <meta
+          name="twitter:title"
+          content="Genshin Impact Wallpapers HD & 4K Download"
+        />
+
+        <meta
+          name="twitter:description"
+          content="Download stunning Genshin Impact wallpapers in HD and 4K."
+        />
+
+        {/* Structured Data */}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
-            name: "Genshin Wallpapers",
-            url: "https://yourdomain.com",
+            name: "Genshin Walls",
+            url: "https://genshinwallpapers.netlify.app",
+            description:
+              "Download high quality Genshin Impact wallpapers in HD and 4K.",
           })}
         </script>
       </Helmet>
@@ -226,6 +264,8 @@ function App() {
                     mode={mode}
                     showHeading={true}
                     headingText="All Regions"
+                    title={"Nation Wallpapers Genshin Impact | Mondstadt, Liyue, Inazuma & More"}
+                    description={"Browse wallpapers from every Genshin Impact nation including Mondstadt, Liyue, Inazuma, Sumeru, Fontaine and Natlan."}
                   />
                 }
               />
@@ -235,8 +275,8 @@ function App() {
                 element={
                   <WallpaperGrid
                     wallpapers={filteredWallpapers}
-                    title="All Genshin Impact Wallpapers HD & 4K"
-                    description="Browse all Genshin Impact wallpapers in HD and 4K."
+                    title={"All Genshin Impact Wallpapers HD & 4K | Genshin Walls"}
+                    description={"Browse every Genshin Impact wallpaper in HD and 4K quality. Download character wallpapers, scenery wallpapers, version artwork, nation themes, and more."}
                     canonical="https://genshinwallpapers.netlify.app/all"
                     heading="All Wallpapers"
                     filterFn={() => true}
@@ -260,11 +300,9 @@ function App() {
                 element={
                   <WallpaperGrid
                     wallpapers={filteredWallpapers}
-                    
-                    title="Genshin Impact Scenery Wallpapers HD & 4K"
-                    description="Download Genshin Impact scenery wallpapers in HD and 4K."
+                    title={"Scenery Genshin Impact Scenery Wallpapers HD & 4K | Genshin Walls"}
+                    description={"Explore beautiful Genshin Impact scenery wallpapers featuring Fontaine, Natlan, Mondstadt, Liyue, Inazuma, Sumeru and more."}
                     canonical="https://genshinwallpapers.netlify.app/scenery"
-
                     heading="Scenery Wallpapers"
                     filterFn={(w) => w.category === "scenery"}
                     hiddenText="Discover Genshin scenery wallpapers."
@@ -277,8 +315,8 @@ function App() {
                 element={
                   <WallpaperGrid
                     wallpapers={filteredWallpapers}
-                    title="Genshin Impact Version Wallpapers HD & 4K"
-                    description="Download Genshin Impact version wallpapers in HD and 4K."
+                    title={"Version Genshin Impact Wallpapers HD & 4K | Genshin Walls"}
+                    description={"Download official Genshin Impact version wallpapers and update artwork from every major release."}
                     canonical="https://genshinwallpapers.netlify.app/version"
                     heading="Version Wallpapers"
                     filterFn={(w) => w.category === "version"}
@@ -293,8 +331,8 @@ function App() {
                 element={
                   <WallpaperGrid
                     wallpapers={filteredWallpapers}
-                    title="Genshin Impact Regional Systems Wallpapers HD & 4K"
-                    description="Download Genshin Impact regional systems wallpapers in HD and 4K."
+                    title={"Regional Systems Genshin Impact Wallpapers | Genshin Walls"}
+                    description={"Browse wallpapers featuring regional mechanics, exploration systems, puzzles, and unique environments from Genshin Impact."}
                     canonical="https://genshinwallpapers.netlify.app/regional-systems"
                     heading="Regional Systems Wallpapers"
                     filterFn={(w) => w.category === "regional-system"}
@@ -308,8 +346,8 @@ function App() {
                 element={
                   <WallpaperGrid
                     wallpapers={filteredWallpapers}
-                    title="Trending Genshin Impact Wallpapers HD & 4K"
-                    description="Browse trending Genshin wallpapers."
+                    title={"Trending Genshin Impact Wallpapers HD & 4K | Genshin Walls"}
+                    description={"Browse the most popular and trending Genshin Impact wallpapers in HD and 4K. Discover fan-favorite character wallpapers and latest artwork."}
                     canonical="https://genshinwallpapers.netlify.app/trending"
                     heading="Trending Wallpapers"
                     filterFn={(w) => w.isTrending}
@@ -323,8 +361,8 @@ function App() {
                 element={
                   <WallpaperGrid
                     wallpapers={filteredWallpapers}
-                    title="4K Genshin Impact Wallpapers"
-                    description="Download Genshin Impact 4K wallpapers."
+                    title={"4K Genshin Impact 4K Wallpapers Download | Genshin Walls"}
+                    description={"Download ultra HD 4K Genshin Impact wallpapers for desktop, laptop, tablet, and mobile devices."}
                     canonical="https://genshinwallpapers.netlify.app/4k"
                     heading="4K Wallpapers"
                     filterFn={(w) => w.is4K}
@@ -338,8 +376,8 @@ function App() {
                 element={
                   <WallpaperGrid
                     wallpapers={filteredWallpapers}
-                    title="Genshin Character Wallpapers HD & 4K"
-                    description="Browse Genshin Impact character wallpapers."
+                    title={"Characters Genshin Impact 4K Wallpapers Download | Genshin Walls"}
+                    description={"Download ultra HD 4K Genshin Impact wallpapers for desktop, laptop, tablet, and mobile devices."}
                     canonical="https://genshinwallpapers.netlify.app/characters"
                     heading="Character Wallpapers"
                     filterFn={(w) => w.category === "character"}
@@ -353,8 +391,8 @@ function App() {
                 element={
                   <WallpaperGrid
                     wallpapers={filteredWallpapers}
-                    title="Genshin Hangout Wallpapers"
-                    description="Explore Genshin Impact hangout wallpapers."
+                    title={"Hangout Memory Genshin Impact Wallpapers HD & 4K | Genshin Walls"}
+                    description={"Explore wallpapers from Genshin Impact Hangout Events, character memories, and special story moments."}
                     canonical="https://genshinwallpapers.netlify.app/hangout"
                     heading="Hangout Wallpapers"
                     filterFn={(w) => w.category === "hangout"}
@@ -368,8 +406,8 @@ function App() {
                 element={
                   <WallpaperGrid
                     wallpapers={filteredWallpapers}
-                    title="Other Genshin Wallpapers"
-                    description="Browse other Genshin wallpapers."
+                    title={"Genshin Impact Wallpapers Collection HD & 4K | Genshin Walls"}
+                    description={"Discover unique Genshin Impact wallpapers, artwork collections, special event wallpapers, and miscellaneous designs."}
                     canonical="https://genshinwallpapers.netlify.app/other"
                     heading="Other Wallpapers"
                     filterFn={(w) => w.category === "other"}
@@ -377,6 +415,7 @@ function App() {
                   />
                 }
               />
+              {/* Have to add a slug to URLs for SEO */}
               <Route
                 path="/wallpaper/:id"
                 element={<WallpaperDetail wallpapers={filteredWallpapers} />}

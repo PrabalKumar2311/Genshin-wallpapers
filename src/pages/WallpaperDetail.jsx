@@ -17,6 +17,9 @@ function WallpaperDetail({ wallpapers }) {
   const [copied, setCopied] = useState(false);
   const [liked, setLiked] = useState(false);
 
+  const { slug } = useParams();
+  wallpapers.find((w) => w.slug === slug);
+
   const relatedWallpapers = useMemo(() => {
     if (!wallpaper || !wallpapers) return [];
 
@@ -130,32 +133,39 @@ function WallpaperDetail({ wallpapers }) {
   }
 
   // 🔥 RESIZE DOWNLOAD
-  function resizeAndDownload(url, width, height) {
+  function resizeAndDownload(url, targetWidth, targetHeight) {
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.src = url;
 
     img.onload = () => {
       const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
 
       const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, width, height);
+
+      const scale = Math.max(
+        targetWidth / img.width,
+        targetHeight / img.height,
+      );
+
+      const scaledWidth = img.width * scale;
+      const scaledHeight = img.height * scale;
+
+      const x = (targetWidth - scaledWidth) / 2;
+      const y = (targetHeight - scaledHeight) / 2;
+
+      ctx.drawImage(img, x, y, scaledWidth, scaledHeight);
 
       canvas.toBlob(
         (blob) => {
           const link = document.createElement("a");
-          link.href = URL.createObjectURL(blob);
-          const customResolution = `${width}x${height}`;
-          link.download = `wallpaper-${customResolution}.jpg`;
-          link.click();
 
-          // 📥 Add to download history with custom resolution
-          addDownload(wallpaper, {
-            resolution: customResolution,
-            type: "resized",
-          });
+          link.href = URL.createObjectURL(blob);
+          link.download = `wallpaper-${targetWidth}x${targetHeight}.jpg`;
+
+          link.click();
         },
         "image/jpeg",
         0.95,
@@ -166,8 +176,8 @@ function WallpaperDetail({ wallpapers }) {
   if (!wallpaper) {
     return (
       <div className="flex items-center justify-center h-screen">
-                <div className="w-8 h-8 border-[3px] border-zinc-300 border-t-zinc-900 rounded-full animate-spin"></div>
-              </div>
+        <div className="w-8 h-8 border-[3px] border-zinc-300 border-t-zinc-900 rounded-full animate-spin"></div>
+      </div>
     );
   }
 
@@ -229,6 +239,7 @@ function WallpaperDetail({ wallpapers }) {
           })}
         </script>
       </Helmet>
+
       <div className="bg-(--bg) text-(--text) px-4 md:px-6 py-6">
         {/* 🔥 TOP SECTION */}
         <div className="w-full flex flex-col lg:flex-row gap-8">
