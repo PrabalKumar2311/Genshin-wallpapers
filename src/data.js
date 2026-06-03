@@ -20,6 +20,7 @@ import Sumeru from "../public/regions/images/Sumeru.jpg";
 import Fontaine from "../public/regions/images/Fontaine.jpg";
 import Natlan from "../public/regions/images/Natlan.jpg";
 import Nodkrai from "../public/regions/images/Nodkrai.jpg";
+import Snezhnaya from "../public/regions/images/Snezhnaya.JPEG";
 
 //Region logos
 import MonstadtLogo from "../public/regions/logos/MonstadtLogo.PNG";
@@ -29,6 +30,7 @@ import SumeruLogo from "../public/regions/logos/SumeruLogo.PNG";
 import FontaineLogo from "../public/regions/logos/FontaineLogo.PNG";
 import NatlanLogo from "../public/regions/logos/NatlanLogo.PNG";
 import NodkraiLogo from "../public/regions/logos/NodkraiLogo.PNG";
+import SnezhnayaLogo from "../public/regions/logos/SnezhnayaLogo.PNG";
 
 
 // export const wallpapers = [
@@ -179,5 +181,12 @@ export const regions = [
         Nodkrai,
       logo:
         NodkraiLogo,
+    },
+    {
+      name: "Snezhnaya",
+      image:
+        Snezhnaya,
+      logo:
+        SnezhnayaLogo,
     },
   ];
