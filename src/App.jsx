@@ -16,6 +16,8 @@ const RegionalSystemSection = lazy(
 const ScrollToTop = lazy(() => import("./components/ScrollToTop"));
 const HangoutSection = lazy(() => import("./components/HangoutSection"));
 const TrendingSection = lazy(() => import("./components/TrendingSection"));
+const Maintenance = lazy(() => import("./components/Maintenance"));
+const Footer = lazy(() => import("./components/Footer"));
 
 // Pages
 const Liked = lazy(() => import("./pages/Liked"));
@@ -420,9 +422,11 @@ function App() {
                 path="/wallpaper/:id"
                 element={<WallpaperDetail wallpapers={filteredWallpapers} />}
               />
+              <Route path="/maintenance" element={<Maintenance />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+        <Footer mode={mode} />
         </div>
       </div>
     </>
